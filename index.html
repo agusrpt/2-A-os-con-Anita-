@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6e293d">
+  <meta name="application-version" content="v1">
+  <title>2 Años Juntos · Nuestra aventura · v1</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px Arial, sans-serif;
+      color: #70263b;
+      background: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; background: #fff; color: #70263b; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #70263b; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .topbar { width: min(1000px, calc(100% - 32px)); margin: auto; padding: 16px 0; display: flex; justify-content: flex-end; }
+    main { width: min(1000px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 48px; }
+    .menu-button, .button, .mode-card, .answer {
+      border: 1px solid #70263b;
+      border-radius: 0;
+      padding: 10px 14px;
+      color: #70263b;
+      background: #fff;
+    }
+    .menu-button:hover, .button:hover, .mode-card:hover, .answer:not(:disabled):hover { background: #f8f3f4; }
+    .button:disabled { cursor: default; opacity: .5; }
+    .button-small { padding: 8px 12px; }
+    .screen { width: 100%; }
+
+    .home-card { padding: 70px 0; text-align: center; }
+    .home-content { width: min(680px, 100%); margin: 0 auto; }
+    h1 { margin: 0 0 42px; }
+    .title-input {
+      width: 100%;
+      border: 0;
+      padding: 0;
+      color: #70263b;
+      background: #fff;
+      font-size: clamp(2rem, 7vw, 4rem);
+      font-weight: 700;
+      text-align: center;
+    }
+    .mode-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .mode-card { min-height: 120px; font-size: 1.1rem; }
+    .mode-card strong { font-weight: 600; }
+
+    .page-heading { margin: 0 0 20px; text-align: center; }
+    .page-heading h2 { margin: 0; font-size: 1.6rem; }
+    .game-config {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin: 0 auto 16px;
+      padding: 12px;
+      border: 1px solid #70263b;
+    }
+    .toggle-label { display: inline-flex; align-items: center; gap: 8px; }
+    .toggle-label input { accent-color: #70263b; }
+    .game-actions { display: flex; gap: 8px; }
+    .boards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid #70263b;
+    }
+    .player-panel { min-width: 0; padding: 16px; }
+    .player-panel + .player-panel { border-left: 1px solid #70263b; }
+    .player-header { margin-bottom: 12px; }
+    .player-header h3 { margin: 0; }
+    .play-area { display: grid; grid-template-columns: minmax(0, 200px) minmax(60px, 78px); justify-content: center; gap: 8px; }
+    .board-wrap { position: relative; width: 100%; max-width: 200px; }
+    .board-canvas { display: block; width: 100%; height: auto; border: 1px solid #70263b; background: #fff; }
+    .board-overlay { position: absolute; inset: 1px; display: grid; place-content: center; padding: 8px; color: #70263b; background: #ffffffed; text-align: center; }
+    .board-overlay span { margin-top: 5px; }
+    .side-hud { display: flex; flex-direction: column; gap: 8px; }
+    .stat { padding: 7px; border: 1px solid #70263b; }
+    .stat span, .stat strong { display: block; }
+    .stat strong { margin-top: 3px; }
+    .next-piece { width: 100%; max-width: 76px; height: auto; margin-top: 3px; }
+    .game-status { min-height: 20px; margin: 12px 0 0; text-align: center; }
+
+    .trivia-panel { max-width: 720px; margin: auto; padding: 22px; border: 1px solid #70263b; }
+    .trivia-top { display: flex; justify-content: space-between; gap: 12px; }
+    .progress-track { height: 4px; margin: 12px 0 24px; background: #eee; }
+    .progress-bar { height: 100%; background: #70263b; }
+    .question { min-height: 48px; margin-bottom: 18px; }
+    .answers { display: grid; gap: 8px; }
+    .answer { width: 100%; text-align: left; }
+    .answer.correct { background: #edf4e9; }
+    .answer.incorrect { background: #f7e9eb; }
+    .feedback { min-height: 24px; margin: 14px 0; }
+    .trivia-footer { display: flex; justify-content: flex-end; }
+    .result { text-align: center; }
+    .result h3 { margin-top: 0; }
+
+    @media (max-width: 680px) {
+      main { padding-top: 8px; }
+      .home-card { padding: 42px 0; }
+      .mode-list, .boards { grid-template-columns: 1fr; }
+      .player-panel + .player-panel { border-top: 1px solid #70263b; border-left: 0; }
+      .player-panel { width: min(100%, 365px); margin: auto; }
+      .game-actions { width: 100%; }
+      .game-actions .button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-button" id="homeButton" type="button" aria-label="Volver al menú principal">⌂ &nbsp; Menú principal</button>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen home-card" aria-labelledby="mainTitle">
+      <div class="home-content">
+        <h1 id="mainTitle"><input id="titleInput" class="title-input" aria-label="Título editable" value="2 Años Juntos"></h1>
+        <div class="mode-list">
+          <button class="mode-card" id="openTetris" type="button">
+            <strong>Tetris VS Local</strong>
+          </button>
+          <button class="mode-card" id="openTrivia" type="button">
+            <strong>Trivia de la Relación</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tetrisScreen" class="screen" hidden aria-labelledby="tetrisTitle">
+      <div class="page-heading">
+        <h2 id="tetrisTitle">Tetris VS Local</h2>
+      </div>
+      <div class="panel game-config">
+        <label class="toggle-label"><input id="attackToggle" type="checkbox"> Ataque al rival (líneas basura)</label>
+        <div class="game-actions">
+          <button id="startGame" class="button button-primary button-small" type="button">Empezar partida</button>
+          <button id="pauseGame" class="button button-small" type="button" disabled>Pausar</button>
+          <button id="restartGame" class="button button-small" type="button" disabled>Reiniciar</button>
+        </div>
+      </div>
+      <div class="boards">
+        <article class="panel player-panel" aria-label="Tablero del jugador uno">
+          <div class="player-header">
+            <h3>Jugador 1</h3>
+          </div>
+          <div class="play-area">
+            <div class="board-wrap">
+              <canvas id="board1" class="board-canvas" width="200" height="400" aria-label="Tablero de Tetris del jugador uno"></canvas>
+              <div id="overlay1" class="board-overlay" hidden></div>
+            </div>
+            <div class="side-hud">
+              <div class="stat"><span>Puntaje</span><strong id="score1">0</strong></div>
+              <div class="stat"><span>Líneas</span><strong id="lines1">0</strong></div>
+              <div class="stat"><span>Nivel</span><strong id="level1">1</strong></div>
+              <div class="stat"><span>Siguiente</span><canvas id="next1" class="next-piece" width="96" height="96" aria-label="Siguiente pieza del jugador uno"></canvas></div>
+            </div>
+          </div>
+        </article>
+        <article class="panel player-panel" aria-label="Tablero del jugador dos">
+          <div class="player-header">
+            <h3>Jugador 2</h3>
+          </div>
+          <div class="play-area">
+            <div class="board-wrap">
+              <canvas id="board2" class="board-canvas" width="200" height="400" aria-label="Tablero de Tetris del jugador dos"></canvas>
+              <div id="overlay2" class="board-overlay" hidden></div>
+            </div>
+            <div class="side-hud">
+              <div class="stat"><span>Puntaje</span><strong id="score2">0</strong></div>
+              <div class="stat"><span>Líneas</span><strong id="lines2">0</strong></div>
+              <div class="stat"><span>Nivel</span><strong id="level2">1</strong></div>
+              <div class="stat"><span>Siguiente</span><canvas id="next2" class="next-piece" width="96" height="96" aria-label="Siguiente pieza del jugador dos"></canvas></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="game-status" id="gameStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="triviaScreen" class="screen" hidden aria-labelledby="triviaTitle">
+      <div class="page-heading">
+        <h2 id="triviaTitle">Trivia de la Relación</h2>
+      </div>
+      <div class="panel trivia-panel">
+        <div id="triviaPlay">
+          <div class="trivia-top"><span id="questionCount">Pregunta 1 de 10</span><span id="triviaScore">Aciertos: 0</span></div>
+          <div class="progress-track" aria-label="Progreso de la trivia"><div id="progressBar" class="progress-bar"></div></div>
+          <h3 id="questionText" class="question"></h3>
+          <div id="answers" class="answers"></div>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+          <div class="trivia-footer">
+            <button id="nextQuestion" class="button button-primary" type="button" hidden>Siguiente</button>
+          </div>
+        </div>
+        <div id="triviaResult" class="result" hidden>
+          <h3 id="resultTitle"></h3>
+          <p id="resultMessage"></p>
+          <button id="replayTrivia" class="button button-primary" type="button">Jugar otra vez</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    // Personaliza cada pregunta, sus cuatro opciones, correctIndex (de 0 a 3) y note.
+    // Conserva exactamente diez objetos y cuatro opciones por pregunta para mantener el flujo.
+    const TRIVIA_QUESTIONS = [
+      { question: "¿Dónde fue nuestra primera cita?", options: ["En ese café pequeñito del centro", "En el cine de siempre", "En una caminata junto al río", "En casa, cocinando juntos"], correctIndex: 0, note: "El comienzo de una historia que todavía nos encanta contar." },
+      { question: "¿Cuál es ese lugar al que siempre nos gusta volver?", options: ["La plaza de nuestro primer paseo", "Nuestra cafetería favorita", "La playa de las vacaciones", "El parque cerca de casa"], correctIndex: 1, note: "Los lugares favoritos se vuelven aún mejores cuando vamos juntos." },
+      { question: "¿Qué comida terminamos eligiendo una y otra vez?", options: ["Pizza para compartir", "Sushi para una noche especial", "Tacos con todo", "Pasta hecha en casa"], correctIndex: 0, note: "Nuestra orden de siempre sabe a plan perfecto." },
+      { question: "¿Qué película o serie sentimos como muy nuestra?", options: ["Una comedia que ya vimos mil veces", "Esa serie de misterio que maratoneamos", "Una película romántica de domingo", "Un documental que nos sorprendió"], correctIndex: 1, note: "Compartir pantalla también es compartir un recuerdo." },
+      { question: "¿Qué salida o viaje recordamos con más cariño?", options: ["La escapada improvisada a la costa", "El paseo por el pueblo de montaña", "Aquel concierto en otra ciudad", "El picnic que casi se lleva el viento"], correctIndex: 0, note: "Cada aventura contigo merece su propio álbum." },
+      { question: "¿Cuál canción o chiste interno siempre nos hace sonreír?", options: ["La canción que sonó en el viaje", "El chiste del café derramado", "La frase que inventamos en una cita", "Ese meme que nunca deja de ser gracioso"], correctIndex: 2, note: "Nuestro idioma secreto es uno de mis favoritos." },
+      { question: "¿Qué costumbre de fin de semana disfrutamos más?", options: ["Desayuno largo sin mirar el reloj", "Paseo y café para llevar", "Elegir una película al azar", "Probar una receta nueva"], correctIndex: 0, note: "Los momentos sencillos también son grandes planes." },
+      { question: "¿Qué regalo se quedó especialmente en el corazón?", options: ["Una carta escrita a mano", "Una planta para cuidar juntos", "Un libro con una dedicatoria", "Una playlist sorpresa"], correctIndex: 0, note: "Lo más bonito siempre es el cariño que viene dentro." },
+      { question: "¿Qué anécdota graciosa seguimos recordando?", options: ["Perdernos buscando el restaurante", "Saludar a alguien pensando que era conocido", "El paraguas que se dio vuelta con el viento", "Cocinar algo y olvidar un ingrediente clave"], correctIndex: 0, note: "Reírnos juntos convierte cualquier despiste en historia." },
+      { question: "¿Qué meta nos gustaría cumplir durante este próximo año?", options: ["Hacer un viaje nuevo juntos", "Aprender algo que nos ilusione", "Crear más noches de cita", "Llenar otro álbum de recuerdos"], correctIndex: 0, note: "La mejor parte del futuro es que lo construimos en equipo." }
+    ];
+
+    const PIECES = {
+      I: [[1, 1, 1, 1]],
+      O: [[1, 1], [1, 1]],
+      T: [[0, 1, 0], [1, 1, 1]],
+      S: [[0, 1, 1], [1, 1, 0]],
+      Z: [[1, 1, 0], [0, 1, 1]],
+      J: [[1, 0, 0], [1, 1, 1]],
+      L: [[0, 0, 1], [1, 1, 1]]
+    };
+    const PALETTES = [
+      { I: "#b9dce0", O: "#e7c86d", T: "#bc8ebd", S: "#a9c891", Z: "#d98a92", J: "#8da9ce", L: "#e4a775", G: "#9d7c6d" },
+      { I: "#a9d1c5", O: "#edbd77", T: "#d49aaf", S: "#c5c986", Z: "#d98279", J: "#9b9ac9", L: "#d7a76c", G: "#a17e70" },
+      { I: "#c3a9d8", O: "#e7c57f", T: "#d888a0", S: "#9ec6b1", Z: "#d77983", J: "#8caeca", L: "#e4a578", G: "#947564" },
+      { I: "#9fc8d0", O: "#e5ba72", T: "#c89abc", S: "#a6bd89", Z: "#da8890", J: "#98a4d0", L: "#d69b72", G: "#987661" }
+    ];
+    const COLS = 10;
+    const ROWS = 20;
+    const CELL = 20;
+    const homeScreen = document.getElementById("homeScreen");
+    const tetrisScreen = document.getElementById("tetrisScreen");
+    const triviaScreen = document.getElementById("triviaScreen");
+    const gameStatus = document.getElementById("gameStatus");
+    let activeScreen = "home";
+
+    function showScreen(name) {
+      activeScreen = name;
+      homeScreen.hidden = name !== "home";
+      tetrisScreen.hidden = name !== "tetris";
+      triviaScreen.hidden = name !== "trivia";
+      if (name !== "tetris") heldKeys.clear();
+    }
+
+    document.getElementById("homeButton").addEventListener("click", () => showScreen("home"));
+    document.getElementById("openTetris").addEventListener("click", () => showScreen("tetris"));
+    document.getElementById("openTrivia").addEventListener("click", () => {
+      resetTrivia();
+      showScreen("trivia");
+    });
+
+    function newBoard() { return Array.from({ length: ROWS }, () => Array(COLS).fill(null)); }
+    function randomType() {
+      const types = Object.keys(PIECES);
+      return types[Math.floor(Math.random() * types.length)];
+    }
+    function makePiece(type) {
+      const matrix = PIECES[type].map(row => row.slice());
+      return { type, matrix, x: Math.floor((COLS - matrix[0].length) / 2), y: 0 };
+    }
+    function newPlayer(index) {
+      const next = randomType();
+      return {
+        board: newBoard(), piece: makePiece(randomType()), next,
+        score: 0, lines: 0, level: 1, dropTimer: 0, repeatTimer: 0,
+        gameOver: false, index
+      };
+    }
+
+    let players = [newPlayer(0), newPlayer(1)];
+    let gameRunning = false;
+    let paused = false;
+    let heldKeys = new Set();
+    let lastFrame = 0;
+
+    function paintBlock(ctx, x, y, color, size, alpha = 1) {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
+      ctx.fillStyle = "#ffffff38";
+      ctx.fillRect(x * size + 2, y * size + 2, size - 4, Math.max(2, size * .14));
+      ctx.globalAlpha = 1;
+    }
+
+    function drawPlayer(player) {
+      const canvas = document.getElementById(`board${player.index + 1}`);
+      const ctx = canvas.getContext("2d");
+      const palette = PALETTES[(player.level - 1) % PALETTES.length];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) {
+          ctx.strokeStyle = "#eadde0";
+          ctx.strokeRect(x * CELL, y * CELL, CELL, CELL);
+          if (player.board[y][x]) paintBlock(ctx, x, y, palette[player.board[y][x]], CELL);
+        }
+      }
+      if (gameRunning && !paused && !player.gameOver) {
+        let ghostY = player.piece.y;
+        while (valid(player, player.piece, 0, ghostY - player.piece.y + 1)) ghostY++;
+        player.piece.matrix.forEach((row, py) => row.forEach((cell, px) => {
+          if (cell) paintBlock(ctx, player.piece.x + px, ghostY + py, palette[player.piece.type], CELL, .22);
+        }));
+        player.piece.matrix.forEach((row, py) => row.forEach((cell, px) => {
+          if (cell) paintBlock(ctx, player.piece.x + px, player.piece.y + py, palette[player.piece.type], CELL);
+        }));
+      }
+      const nextCanvas = document.getElementById(`next${player.index + 1}`);
+      const nextCtx = nextCanvas.getContext("2d");
+      nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
+      nextCtx.fillStyle = "#fffaf5";
+      nextCtx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
+      const nextMatrix = PIECES[player.next];
+      const offsetX = Math.floor((nextCanvas.width / CELL - nextMatrix[0].length) / 2);
+      const offsetY = Math.floor((nextCanvas.height / CELL - nextMatrix.length) / 2);
+      nextMatrix.forEach((row, y) => row.forEach((cell, x) => {
+        if (cell) paintBlock(nextCtx, offsetX + x, offsetY + y, palette[player.next], CELL);
+      }));
+      document.getElementById(`score${player.index + 1}`).textContent = player.score.toLocaleString("es");
+      document.getElementById(`lines${player.index + 1}`).textContent = player.lines;
+      document.getElementById(`level${player.index + 1}`).textContent = player.level;
+    }
+
+    function valid(player, piece, dx = 0, dy = 0, matrix = piece.matrix) {
+      return matrix.every((row, y) => row.every((cell, x) => {
+        if (!cell) return true;
+        const px = piece.x + x + dx;
+        const py = piece.y + y + dy;
+        return px >= 0 && px < COLS && py < ROWS && (py < 0 || !player.board[py][px]);
+      }));
+    }
+
+    function move(player, dx, dy) {
+      if (valid(player, player.piece, dx, dy)) {
+        player.piece.x += dx;
+        player.piece.y += dy;
+        return true;
+      }
+      return false;
+    }
+
+    function rotateMatrix(matrix) {
+      return matrix[0].map((_, x) => matrix.map(row => row[x]).reverse());
+    }
+
+    function rotate(player) {
+      const rotated = rotateMatrix(player.piece.matrix);
+      for (const kick of [0, -1, 1, -2, 2]) {
+        if (valid(player, player.piece, kick, 0, rotated)) {
+          player.piece.x += kick;
+          player.piece.matrix = rotated;
+          break;
+        }
+      }
+    }
+
+    function finishGame(loser) {
+      gameRunning = false;
+      paused = false;
+      heldKeys.clear();
+      const winner = players[1 - loser.index];
+      const loserOverlay = document.getElementById(`overlay${loser.index + 1}`);
+      const winnerOverlay = document.getElementById(`overlay${winner.index + 1}`);
+      loserOverlay.innerHTML = "<strong>Derrota</strong>";
+      winnerOverlay.innerHTML = "<strong>Victoria</strong>";
+      loserOverlay.hidden = false;
+      winnerOverlay.hidden = false;
+      document.getElementById("pauseGame").disabled = true;
+      gameStatus.textContent = `¡Jugador ${winner.index + 1} gana! ${winner.score.toLocaleString("es")} puntos · ${winner.lines} líneas · Nivel ${winner.level}.`;
+      drawAll();
+    }
+
+    function lockPiece(player) {
+      player.piece.matrix.forEach((row, y) => row.forEach((cell, x) => {
+        if (!cell) return;
+        const boardY = player.piece.y + y;
+        if (boardY < 0) {
+          player.gameOver = true;
+          return;
+        }
+        player.board[boardY][player.piece.x + x] = player.piece.type;
+      }));
+      if (player.gameOver) {
+        finishGame(player);
+        return;
+      }
+      let cleared = 0;
+      player.board = player.board.filter(row => {
+        if (row.every(Boolean)) { cleared++; return false; }
+        return true;
+      });
+      while (player.board.length < ROWS) player.board.unshift(Array(COLS).fill(null));
+      if (cleared) {
+        player.lines += cleared;
+        player.score += [0, 100, 300, 500, 800][cleared] * player.level;
+        player.level = Math.floor(player.lines / 10) + 1;
+        if (document.getElementById("attackToggle").checked && cleared >= 2) {
+          // Ataque balanceado por jugada: doble=1 fila, triple=2, Tetris=4 filas basura.
+          const garbageRows = { 2: 1, 3: 2, 4: 4 }[cleared] || 0;
+          if (garbageRows) addGarbage(players[1 - player.index], garbageRows);
+        }
+      }
+      spawnPiece(player);
+    }
+
+    function addGarbage(player, count) {
+      for (let i = 0; i < count; i++) {
+        if (player.board[0].some(Boolean)) {
+          player.gameOver = true;
+          finishGame(player);
+          return;
+        }
+        player.board.shift();
+        const hole = Math.floor(Math.random() * COLS);
+        const row = Array(COLS).fill("G");
+        row[hole] = null;
+        player.board.push(row);
+      }
+    }
+
+    function spawnPiece(player) {
+      player.piece = makePiece(player.next);
+      player.next = randomType();
+      if (!valid(player, player.piece)) {
+        player.gameOver = true;
+        finishGame(player);
+      }
+    }
+
+    function drawAll() { players.forEach(drawPlayer); }
+
+    function startGame() {
+      players = [newPlayer(0), newPlayer(1)];
+      gameRunning = true;
+      paused = false;
+      heldKeys.clear();
+      document.getElementById("startGame").disabled = true;
+      document.getElementById("restartGame").disabled = false;
+      document.getElementById("pauseGame").disabled = false;
+      document.getElementById("pauseGame").textContent = "Pausar";
+      document.getElementById("overlay1").hidden = true;
+      document.getElementById("overlay2").hidden = true;
+      gameStatus.textContent = "";
+      drawAll();
+    }
+
+    function togglePause() {
+      if (!gameRunning) return;
+      paused = !paused;
+      heldKeys.clear();
+      document.getElementById("pauseGame").textContent = paused ? "Continuar" : "Pausar";
+      if (paused) {
+        [1, 2].forEach(id => {
+          const overlay = document.getElementById(`overlay${id}`);
+          overlay.innerHTML = "<strong>Pausada</strong>";
+          overlay.hidden = false;
+        });
+        gameStatus.textContent = "Partida en pausa.";
+      } else {
+        document.getElementById("overlay1").hidden = true;
+        document.getElementById("overlay2").hidden = true;
+        gameStatus.textContent = "";
+      }
+      drawAll();
+    }
+
+    document.getElementById("startGame").addEventListener("click", startGame);
+    document.getElementById("restartGame").addEventListener("click", startGame);
+    document.getElementById("pauseGame").addEventListener("click", togglePause);
+
+    const keyActions = {
+      KeyA: { player: 0, action: "left" }, KeyD: { player: 0, action: "right" },
+      KeyS: { player: 0, action: "down" }, KeyW: { player: 0, action: "rotate" },
+      ArrowLeft: { player: 1, action: "left" }, ArrowRight: { player: 1, action: "right" },
+      ArrowDown: { player: 1, action: "down" }, ArrowUp: { player: 1, action: "rotate" }
+    };
+
+    window.addEventListener("keydown", event => {
+      const mapping = keyActions[event.code];
+      if (!mapping) return;
+      if (activeScreen !== "tetris") return;
+      event.preventDefault();
+      if (!gameRunning || paused) return;
+      const key = event.code;
+      const player = players[mapping.player];
+      if (player.gameOver) return;
+      if (mapping.action === "rotate") {
+        if (!heldKeys.has(key)) rotate(player);
+      } else if (mapping.action === "left" || mapping.action === "right") {
+        if (!heldKeys.has(key)) {
+          player.repeatTimer = 0;
+          move(player, mapping.action === "left" ? -1 : 1, 0);
+        }
+      } else if (!heldKeys.has(key)) {
+        player.repeatTimer = 0;
+      }
+      heldKeys.add(key);
+      drawAll();
+    });
+    window.addEventListener("keyup", event => heldKeys.delete(event.code));
+    window.addEventListener("blur", () => heldKeys.clear());
+
+    function frame(timestamp) {
+      const delta = Math.min(timestamp - (lastFrame || timestamp), 100);
+      lastFrame = timestamp;
+      if (gameRunning && !paused && activeScreen === "tetris") {
+        players.forEach(player => {
+          if (!gameRunning || player.gameOver) return;
+          player.dropTimer += delta;
+          player.repeatTimer += delta;
+          const interval = Math.max(85, 800 * Math.pow(.82, player.level - 1));
+          if (player.dropTimer >= interval) {
+            player.dropTimer = 0;
+            if (!move(player, 0, 1)) lockPiece(player);
+          }
+          const leftKey = player.index === 0 ? "KeyA" : "ArrowLeft";
+          const rightKey = player.index === 0 ? "KeyD" : "ArrowRight";
+          const downKey = player.index === 0 ? "KeyS" : "ArrowDown";
+          if (heldKeys.has(downKey) && player.repeatTimer >= 65) {
+            player.repeatTimer = 0;
+            if (!move(player, 0, 1)) lockPiece(player);
+          } else if ((heldKeys.has(leftKey) || heldKeys.has(rightKey)) && player.repeatTimer >= 125) {
+            player.repeatTimer = 0;
+            move(player, heldKeys.has(leftKey) ? -1 : 1, 0);
+          }
+        });
+        drawAll();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    let triviaIndex = 0;
+    let triviaCorrect = 0;
+    let hasAnswered = false;
+    const questionText = document.getElementById("questionText");
+    const answersElement = document.getElementById("answers");
+    const feedbackElement = document.getElementById("feedback");
+    const nextQuestionButton = document.getElementById("nextQuestion");
+
+    function renderQuestion() {
+      const item = TRIVIA_QUESTIONS[triviaIndex];
+      hasAnswered = false;
+      document.getElementById("questionCount").textContent = `Pregunta ${triviaIndex + 1} de ${TRIVIA_QUESTIONS.length}`;
+      document.getElementById("triviaScore").textContent = `Aciertos: ${triviaCorrect}`;
+      document.getElementById("progressBar").style.width = `${triviaIndex / TRIVIA_QUESTIONS.length * 100}%`;
+      questionText.textContent = item.question;
+      feedbackElement.textContent = "";
+      nextQuestionButton.hidden = true;
+      nextQuestionButton.textContent = triviaIndex === TRIVIA_QUESTIONS.length - 1 ? "Ver resultado" : "Siguiente";
+      answersElement.replaceChildren();
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.textContent = option;
+        button.addEventListener("click", () => answerQuestion(index));
+        answersElement.append(button);
+      });
+    }
+
+    function answerQuestion(selectedIndex) {
+      if (hasAnswered) return;
+      hasAnswered = true;
+      const item = TRIVIA_QUESTIONS[triviaIndex];
+      const isCorrect = selectedIndex === item.correctIndex;
+      if (isCorrect) triviaCorrect++;
+      [...answersElement.children].forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.correctIndex) button.classList.add("correct");
+        else if (index === selectedIndex) button.classList.add("incorrect");
+      });
+      feedbackElement.textContent = `${isCorrect ? "¡Sí, lo recordaste!" : "Nuestro recuerdo favorito era: " + item.options[item.correctIndex] + "."}${item.note ? ` ${item.note}` : ""}`;
+      document.getElementById("triviaScore").textContent = `Aciertos: ${triviaCorrect}`;
+      nextQuestionButton.hidden = false;
+    }
+
+    function showTriviaResult() {
+      document.getElementById("triviaPlay").hidden = true;
+      document.getElementById("triviaResult").hidden = false;
+      document.getElementById("progressBar").style.width = "100%";
+      document.getElementById("resultTitle").textContent = `${triviaCorrect} de ${TRIVIA_QUESTIONS.length} recuerdos`;
+      const message = triviaCorrect === 10
+        ? "¡Memoria de oro y un corazón enorme! Lo mejor de nuestra historia todavía está por escribirse."
+        : triviaCorrect >= 7
+          ? "¡Qué bonito equipo hacemos! Hay recuerdos para toda la vida y muchos más por crear."
+          : "Cada recuerdo es una excusa para volver a contarlo. Gracias por hacer que cada capítulo valga la pena.";
+      document.getElementById("resultMessage").textContent = `${message} Te quiero en todas nuestras próximas aventuras.`;
+    }
+
+    function resetTrivia() {
+      triviaIndex = 0;
+      triviaCorrect = 0;
+      document.getElementById("triviaPlay").hidden = false;
+      document.getElementById("triviaResult").hidden = true;
+      renderQuestion();
+    }
+
+    nextQuestionButton.addEventListener("click", () => {
+      if (triviaIndex === TRIVIA_QUESTIONS.length - 1) showTriviaResult();
+      else { triviaIndex++; renderQuestion(); }
+    });
+    document.getElementById("replayTrivia").addEventListener("click", resetTrivia);
+
+    drawAll();
+    renderQuestion();
+  </script>
+</body>
+</html>
