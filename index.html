@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6e293d">
+  <meta name="application-version" content="v1">
+  <title>2 Años Juntos · Nuestra aventura · v1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-button" id="homeButton" type="button" aria-label="Volver al menú principal">⌂ &nbsp; Menú principal</button>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen home-card" aria-labelledby="mainTitle">
+      <div class="home-content">
+        <h1 id="mainTitle"><input id="titleInput" class="title-input" aria-label="Título editable" value="2 Años Juntos"></h1>
+        <div class="mode-list">
+          <button class="mode-card" id="openTetris" type="button">
+            <strong>Tetris VS Local</strong>
+          </button>
+          <button class="mode-card" id="openTrivia" type="button">
+            <strong>Trivia de la Relación</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tetrisScreen" class="screen" hidden aria-labelledby="tetrisTitle">
+      <div class="page-heading">
+        <h2 id="tetrisTitle">Tetris VS Local</h2>
+      </div>
+      <div class="panel game-config">
+        <label class="toggle-label"><input id="attackToggle" type="checkbox"> Ataque al rival (líneas basura)</label>
+        <div class="game-actions">
+          <button id="startGame" class="button button-primary button-small" type="button">Empezar partida</button>
+          <button id="pauseGame" class="button button-small" type="button" disabled>Pausar</button>
+          <button id="restartGame" class="button button-small" type="button" disabled>Reiniciar</button>
+        </div>
+      </div>
+      <div class="boards">
+        <article class="panel player-panel" aria-label="Tablero del jugador uno">
+          <div class="player-header">
+            <h3>Jugador 1</h3>
+          </div>
+          <div class="play-area">
+            <div class="board-wrap">
+              <canvas id="board1" class="board-canvas" width="200" height="400" aria-label="Tablero de Tetris del jugador uno"></canvas>
+              <div id="hearts1" class="line-clear-hearts" aria-hidden="true"></div>
+              <div id="overlay1" class="board-overlay" hidden></div>
+            </div>
+            <div class="side-hud">
+              <div class="stat"><span>Puntaje</span><strong id="score1">0</strong></div>
+              <div class="stat"><span>Líneas</span><strong id="lines1">0</strong></div>
+              <div class="stat"><span>Nivel</span><strong id="level1">1</strong></div>
+              <div class="stat"><span>Siguiente</span><canvas id="next1" class="next-piece" width="96" height="96" aria-label="Siguiente pieza del jugador uno"></canvas></div>
+            </div>
+          </div>
+        </article>
+        <article class="panel player-panel" aria-label="Tablero del jugador dos">
+          <div class="player-header">
+            <h3>Jugador 2</h3>
+          </div>
+          <div class="play-area">
+            <div class="board-wrap">
+              <canvas id="board2" class="board-canvas" width="200" height="400" aria-label="Tablero de Tetris del jugador dos"></canvas>
+              <div id="hearts2" class="line-clear-hearts" aria-hidden="true"></div>
+              <div id="overlay2" class="board-overlay" hidden></div>
+            </div>
+            <div class="side-hud">
+              <div class="stat"><span>Puntaje</span><strong id="score2">0</strong></div>
+              <div class="stat"><span>Líneas</span><strong id="lines2">0</strong></div>
+              <div class="stat"><span>Nivel</span><strong id="level2">1</strong></div>
+              <div class="stat"><span>Siguiente</span><canvas id="next2" class="next-piece" width="96" height="96" aria-label="Siguiente pieza del jugador dos"></canvas></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="game-status" id="gameStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="triviaScreen" class="screen" hidden aria-labelledby="triviaTitle">
+      <div class="page-heading">
+        <h2 id="triviaTitle">Trivia de la Relación</h2>
+      </div>
+      <div class="panel trivia-panel">
+        <div id="triviaPlay">
+          <div class="trivia-top"><span id="questionCount">Pregunta 1 de 10</span><span id="triviaScore">Aciertos: 0</span></div>
+          <div class="progress-track" aria-label="Progreso de la trivia"><div id="progressBar" class="progress-bar"></div></div>
+          <h3 id="questionText" class="question"></h3>
+          <div id="answers" class="answers"></div>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+          <div class="trivia-footer">
+            <button id="nextQuestion" class="button button-primary" type="button" hidden>Siguiente</button>
+          </div>
+        </div>
+        <div id="triviaResult" class="result" hidden>
+          <h3 id="resultTitle"></h3>
+          <p id="resultMessage"></p>
+          <button id="replayTrivia" class="button button-primary" type="button">Jugar otra vez</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
