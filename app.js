@@ -15,6 +15,7 @@
       { question: "¿Qué meta nos gustaría cumplir durante este próximo año?", options: ["Hacer un viaje nuevo juntos", "Aprender algo que nos ilusione", "Crear más noches de cita", "Llenar otro álbum de recuerdos"], correctIndex: 0, note: "La mejor parte del futuro es que lo construimos en equipo." }
     ];
 
+    // Piezas, colores y tamaño de los tableros.
     const PIECES = {
       I: [[1, 1, 1, 1]],
       O: [[1, 1], [1, 1]],
@@ -32,6 +33,10 @@
       { I: "#bad0cf", O: "#f0c088", T: "#c5a2c6", S: "#a4cba5", Z: "#e08a85", J: "#91a6d1", L: "#dda079", G: "#9d7c6d" }
     ];
     const LEVEL_PALETTES = PALETTES.slice(1);
+    const RETRO_PALETTE = {
+      I: "#e8d4a3", O: "#a2a12b", T: "#c5ad63", S: "#858c25",
+      Z: "#39290f", J: "#706d1b", L: "#d8c18a", G: "#5c521a"
+    };
     const COLS = 10;
     const ROWS = 20;
     const CELL = 20;
@@ -81,9 +86,11 @@
         { frequency: 262, duration: .25, delay: .25 }
       ]
     };
+    // Elementos de la página y estado compartido.
     const homeScreen = document.getElementById("homeScreen");
     const tetrisScreen = document.getElementById("tetrisScreen");
     const triviaScreen = document.getElementById("triviaScreen");
+    const themeToggle = document.getElementById("themeToggle");
     const gameStatus = document.getElementById("gameStatus");
     const musicTrackSelector = document.getElementById("musicTrack");
     const soundEffectsToggle = document.getElementById("soundEffectsToggle");
@@ -100,16 +107,50 @@
     let audioWarningShown = false;
     let remainingPhotos = [];
     let photoSpawnTimer = null;
+    const canvasTheme = { board: "#fff", grid: "#eadde0", preview: "#fffaf5", highlight: "#ffffff38" };
 
+    function syncCanvasTheme() {
+      const styles = window.getComputedStyle(document.body);
+      canvasTheme.board = styles.getPropertyValue("--board-bg").trim();
+      canvasTheme.grid = styles.getPropertyValue("--board-grid").trim();
+      canvasTheme.preview = styles.getPropertyValue("--next-bg").trim();
+      canvasTheme.highlight = styles.getPropertyValue("--block-highlight").trim();
+    }
+
+    function setTheme(useRetroTheme) {
+      if (useRetroTheme) document.body.dataset.theme = "retro";
+      else delete document.body.dataset.theme;
+      themeToggle.setAttribute("aria-pressed", String(useRetroTheme));
+      themeToggle.textContent = useRetroTheme ? "Estética: HxH" : "Estética: clásica";
+      themeToggle.title = useRetroTheme ? "Activar estética clásica" : "Activar estética HxH";
+      syncCanvasTheme();
+      drawAll();
+    }
+
+    function toggleTheme() {
+      setTheme(document.body.dataset.theme !== "retro");
+    }
+
+    themeToggle.addEventListener("click", toggleTheme);
+    syncCanvasTheme();
+
+    // Cambia de sección y mantiene la música y las fotos sincronizadas.
     function showScreen(name) {
       activeScreen = name;
       homeScreen.hidden = name !== "home";
       tetrisScreen.hidden = name !== "tetris";
       triviaScreen.hidden = name !== "trivia";
+      themeToggle.hidden = name !== "tetris";
+      if (name === "tetris" && document.body.dataset.theme !== "retro") setTheme(true);
+      else if (name !== "tetris" && document.body.dataset.theme === "retro") setTheme(false);
       if (name !== "tetris") heldKeys.clear();
       syncMusic();
-      if (name === "home") startPhotoCascade();
-      else stopPhotoCascade();
+      if (name === "home" || name === "trivia") {
+        photoCascade.classList.toggle("photo-cascade-subtle", name === "trivia");
+        startPhotoCascade();
+      } else {
+        stopPhotoCascade();
+      }
     }
 
     document.getElementById("homeButton").addEventListener("click", () => showScreen("home"));
@@ -119,6 +160,7 @@
       showScreen("trivia");
     });
 
+    // Reproduce música y efectos de sonido.
     function getAudioContext() {
       if (!window.AudioContext) {
         if (!audioWarningShown) {
@@ -245,6 +287,7 @@
       }
     }
 
+    // Elige fotos y las muestra en una cascada de fondo.
     function nextPhoto() {
       if (!remainingPhotos.length) {
         remainingPhotos = PHOTO_FILES.slice();
@@ -287,7 +330,7 @@
     }
 
     function spawnFallingPhoto() {
-      if (activeScreen !== "home" || photoCascade.hidden) {
+      if ((activeScreen !== "home" && activeScreen !== "trivia") || photoCascade.hidden) {
         photoSpawnTimer = null;
         return;
       }
@@ -364,6 +407,7 @@
       if (event.target === photoPreview) photoPreview.close();
     });
 
+    // Crea tableros, piezas y datos iniciales de cada jugadora.
     function newBoard() { return Array.from({ length: ROWS }, () => Array(COLS).fill(null)); }
     let pieceSequence = [];
     function nextPieceType(player) {
@@ -398,11 +442,12 @@
     let heldKeys = new Set();
     let lastFrame = 0;
 
+    // Dibuja cada pieza y la vista previa de la siguiente.
     function paintBlock(ctx, x, y, color, size, alpha = 1) {
       ctx.globalAlpha = alpha;
       ctx.fillStyle = color;
       ctx.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-      ctx.fillStyle = "#ffffff38";
+      ctx.fillStyle = canvasTheme.highlight;
       ctx.fillRect(x * size + 2, y * size + 2, size - 4, Math.max(2, size * .14));
       ctx.globalAlpha = 1;
     }
@@ -410,14 +455,15 @@
     function drawPlayer(player) {
       const canvas = document.getElementById(`board${player.index + 1}`);
       const ctx = canvas.getContext("2d");
-      const levelPalette = LEVEL_PALETTES[(player.level - 1) % LEVEL_PALETTES.length];
-      const originalPiecePalette = PALETTES[0];
+      const isRetroTheme = document.body.dataset.theme === "retro";
+      const levelPalette = isRetroTheme ? RETRO_PALETTE : LEVEL_PALETTES[(player.level - 1) % LEVEL_PALETTES.length];
+      const originalPiecePalette = isRetroTheme ? RETRO_PALETTE : PALETTES[0];
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = canvasTheme.board;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       for (let y = 0; y < ROWS; y++) {
         for (let x = 0; x < COLS; x++) {
-          ctx.strokeStyle = "#eadde0";
+          ctx.strokeStyle = canvasTheme.grid;
           ctx.strokeRect(x * CELL, y * CELL, CELL, CELL);
           if (player.board[y][x]) paintBlock(ctx, x, y, levelPalette[player.board[y][x]], CELL);
         }
@@ -435,7 +481,7 @@
       const nextCanvas = document.getElementById(`next${player.index + 1}`);
       const nextCtx = nextCanvas.getContext("2d");
       nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
-      nextCtx.fillStyle = "#fffaf5";
+      nextCtx.fillStyle = canvasTheme.preview;
       nextCtx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
       const nextMatrix = PIECES[player.next];
       // Centro la vista previa en píxeles para alinear bien todas las piezas.
@@ -449,6 +495,7 @@
       document.getElementById(`level${player.index + 1}`).textContent = player.level;
     }
 
+    // Comprueba, mueve y rota las piezas.
     function valid(player, piece, dx = 0, dy = 0, matrix = piece.matrix) {
       return matrix.every((row, y) => row.every((cell, x) => {
         if (!cell) return true;
@@ -483,6 +530,7 @@
       return false;
     }
 
+    // Resuelve el final de partida y las filas completadas.
     function finishGame(loser) {
       gameRunning = false;
       paused = false;
@@ -538,6 +586,7 @@
       spawnPiece(player);
     }
 
+    // Muestra los efectos de luz y corazones al borrar filas.
     function showLineClearEffect(player, clearedRows) {
       const container = document.getElementById(`hearts${player.index + 1}`);
       let completedFlashes = 0;
@@ -556,7 +605,9 @@
 
     function showLineClearHearts(player, clearedRows) {
       const container = document.getElementById(`hearts${player.index + 1}`);
-      const colors = ["#d94f73", "#e77991", "#b94f78"];
+      const colors = document.body.dataset.theme === "retro"
+        ? ["#ead6a1", "#d7c187", "#f3e5c4"]
+        : ["#d94f73", "#e77991", "#b94f78"];
       clearedRows.forEach(row => {
         for (let i = 0; i < 4; i++) {
           const heart = document.createElement("span");
@@ -601,6 +652,7 @@
 
     function drawAll() { players.forEach(drawPlayer); }
 
+    // Inicia, pausa y controla la partida.
     function startGame() {
       pieceSequence = [];
       players = [newPlayer(0), newPlayer(1)];
@@ -649,6 +701,7 @@
       if (soundEffectsToggle.checked && gameRunning && activeScreen === "tetris") getAudioContext();
     });
 
+    // Asigna teclas y actualiza el juego en cada fotograma.
     const keyActions = {
       KeyA: { player: 0, action: "left" }, KeyD: { player: 0, action: "right" },
       KeyS: { player: 0, action: "down" }, KeyW: { player: 0, action: "rotate" },
@@ -712,6 +765,7 @@
     }
     requestAnimationFrame(frame);
 
+    // Controla las preguntas, respuestas y el resultado final.
     let triviaIndex = 0;
     let triviaCorrect = 0;
     let hasAnswered = false;
@@ -725,7 +779,9 @@
       hasAnswered = false;
       document.getElementById("questionCount").textContent = `Pregunta ${triviaIndex + 1} de ${TRIVIA_QUESTIONS.length}`;
       document.getElementById("triviaScore").textContent = `Aciertos: ${triviaCorrect}`;
-      document.getElementById("progressBar").style.width = `${triviaIndex / TRIVIA_QUESTIONS.length * 100}%`;
+      const progress = (triviaIndex + 1) / TRIVIA_QUESTIONS.length * 100;
+      document.getElementById("progressBar").style.width = `${progress}%`;
+      document.getElementById("progressTrack").setAttribute("aria-valuenow", String(triviaIndex + 1));
       questionText.textContent = item.question;
       feedbackElement.textContent = "";
       nextQuestionButton.hidden = true;
@@ -762,6 +818,7 @@
       document.getElementById("triviaPlay").hidden = true;
       document.getElementById("triviaResult").hidden = false;
       document.getElementById("progressBar").style.width = "100%";
+      document.getElementById("progressTrack").setAttribute("aria-valuenow", String(TRIVIA_QUESTIONS.length));
       document.getElementById("resultTitle").textContent = `${triviaCorrect} de ${TRIVIA_QUESTIONS.length} recuerdos`;
       const message = triviaCorrect === TRIVIA_QUESTIONS.length
         ? "¡Memoria de oro y un corazón enorme! Lo mejor de nuestra historia todavía está por escribirse."

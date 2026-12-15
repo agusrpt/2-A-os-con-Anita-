@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+  <!-- Configuración básica de la página. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#6e293d">
@@ -11,18 +12,21 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Botón para volver al menú principal. -->
   <header class="topbar">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar estética" aria-pressed="false" title="Activar estética HxH" hidden>Estética: clásica</button>
     <button class="menu-button" id="homeButton" type="button" aria-label="Volver al menú principal" title="Volver al menú principal">←</button>
   </header>
 
-  <!-- Dejo las fotos detrás de la portada para poder abrir cualquiera mientras cae. -->
+  <!-- Fotos de fondo que se pueden abrir mientras caen. -->
   <div id="photoCascade" class="photo-cascade" role="group" aria-label="Fotos de Anu y Agus; selecciona una para verla"></div>
 
   <main>
+    <!-- Menú principal y acceso a los modos de juego. -->
     <section id="homeScreen" class="screen home-card" aria-labelledby="mainTitle">
       <div class="home-content">
         <!-- Cambio este texto directamente en el HTML cuando quiero actualizar el título. -->
-        <h1 id="mainTitle">Anu y Agu 2 años</h1>
+        <h1 id="mainTitle">Anu Vs Agu </h1>
         <!-- Este es el subtítulo de nuestra página; dejo el corazón como adorno visual. -->
         <p class="home-subtitle">Pruebas q yo te amo más <span aria-hidden="true">♥</span></p>
         <div class="mode-list">
@@ -30,23 +34,25 @@
             <strong>Anu vs Agu</strong>
           </button>
           <button class="mode-card" id="openTrivia" type="button">
-            <strong>Preguntas y respuestas</strong>
+            <strong>Regalitos</strong> <span class="black-heart" aria-hidden="true">♥</span>
           </button>
         </div>
       </div>
     </section>
 
+    <!-- Configuración y tableros de la partida. -->
     <section id="tetrisScreen" class="screen" hidden aria-labelledby="tetrisTitle">
       <div class="page-heading">
         <h2 id="tetrisTitle">Anu vs Agu</h2>
       </div>
+      <!-- Opciones de juego, música y efectos. -->
       <div class="panel game-config">
         <label class="toggle-label"><input id="attackToggle" type="checkbox"> Ataque al rival (líneas basura)</label>
         <label class="music-label" for="musicTrack">Música
           <select id="musicTrack">
             <option value="tetris">Tema de Tetris (Korobeiniki)</option>
-            <option value="brisa">Brisa tranquila (instrumental original)</option>
-            <option value="atardecer">Atardecer sereno (instrumental original)</option>
+            <option value="brisa">Musiquita 1 (Original)</option>
+            <option value="atardecer">Musiquita 2 (Original)</option>
             <option value="off">Sin música</option>
           </select>
         </label>
@@ -57,6 +63,7 @@
           <button id="restartGame" class="button button-small" type="button" disabled>Reiniciar</button>
         </div>
       </div>
+      <!-- Tablero y puntaje de cada jugadora. -->
       <div class="boards">
         <article class="panel player-panel" aria-label="Tablero de Anu">
           <div class="player-header">
@@ -73,10 +80,11 @@
               <div class="stat"><span>Líneas</span><strong id="lines1">0</strong></div>
               <div class="stat"><span>Nivel</span><strong id="level1">1</strong></div>
               <div class="stat"><span>Siguiente</span><canvas id="next1" class="next-piece" width="96" height="96" aria-label="Siguiente pieza de Anu"></canvas></div>
+              <img class="retro-character" src="Imagenes que uso en la pagina/killua.png" alt="Killua">
             </div>
           </div>
         </article>
-        <article class="panel player-panel" aria-label="Tablero de Agu">
+        <article class="panel player-panel player-panel-reversed" aria-label="Tablero de Agu">
           <div class="player-header">
             <h3>Agu</h3>
           </div>
@@ -91,6 +99,7 @@
               <div class="stat"><span>Líneas</span><strong id="lines2">0</strong></div>
               <div class="stat"><span>Nivel</span><strong id="level2">1</strong></div>
               <div class="stat"><span>Siguiente</span><canvas id="next2" class="next-piece" width="96" height="96" aria-label="Siguiente pieza de Agu"></canvas></div>
+              <img class="retro-character" src="Imagenes que uso en la pagina/gon.png" alt="Gon">
             </div>
           </div>
         </article>
@@ -98,14 +107,23 @@
       <p class="game-status" id="gameStatus" role="status" aria-live="polite"></p>
     </section>
 
+    <!-- Preguntas, progreso, premios y resultado. -->
     <section id="triviaScreen" class="screen" hidden aria-labelledby="triviaTitle">
       <div class="page-heading">
-        <h2 id="triviaTitle">Preguntas y respuestas</h2>
+        <h2 id="triviaTitle">Premios <span class="black-heart" aria-hidden="true">♥</span></h2>
       </div>
       <div class="panel trivia-panel">
         <div id="triviaPlay">
           <div class="trivia-top"><span id="questionCount">Pregunta 1 de 10</span><span id="triviaScore">Aciertos: 0</span></div>
-          <div class="progress-track" aria-label="Progreso de la trivia"><div id="progressBar" class="progress-bar"></div></div>
+          <div class="progress-meter">
+            <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Progreso de la trivia" aria-describedby="prizeMilestones" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <span class="progress-milestone" style="--milestone-position: 10%" aria-hidden="true"><span class="prize-marker-icon">♥</span><span class="prize-marker-label"></span></span>
+            <span class="progress-milestone" style="--milestone-position: 50%" aria-hidden="true"><span class="prize-marker-icon">♥</span><span class="prize-marker-label"></span></span>
+            <span class="progress-milestone" style="--milestone-position: 100%" aria-hidden="true"><span class="prize-marker-icon">♥</span><span class="prize-marker-label"></span></span>
+            <span id="prizeMilestones" class="visually-hidden">Hay regalitos en las preguntas 1, 5 y 10.</span>
+          </div>
           <h3 id="questionText" class="question"></h3>
           <div id="answers" class="answers"></div>
           <p id="feedback" class="feedback" aria-live="polite"></p>
@@ -122,6 +140,7 @@
     </section>
   </main>
 
+  <!-- Reproductor y ventana para ampliar una foto. -->
   <audio id="backgroundMusic" preload="none" loop aria-hidden="true"></audio>
   <dialog id="photoPreview" class="photo-preview" aria-labelledby="photoPreviewTitle">
     <button id="closePhotoPreview" class="photo-preview-close" type="button" aria-label="Cerrar vista previa">×</button>
@@ -130,6 +149,7 @@
     <p id="photoCaption" class="photo-caption"></p>
   </dialog>
 
+  <!-- Lista de fotos y lógica de la aplicación. -->
   <script src="photo-list.js"></script>
   <script src="app.js"></script>
 </body>
