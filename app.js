@@ -34,8 +34,8 @@
     ];
     const LEVEL_PALETTES = PALETTES.slice(1);
     const RETRO_PALETTE = {
-      I: "#e8d4a3", O: "#a2a12b", T: "#c5ad63", S: "#858c25",
-      Z: "#39290f", J: "#706d1b", L: "#d8c18a", G: "#5c521a"
+      I: "#756918", O: "#b49a3b", T: "#463313", S: "#8b9125",
+      Z: "#6d5422", J: "#32250d", L: "#a77a31", G: "#514114"
     };
     const COLS = 10;
     const ROWS = 20;
@@ -449,6 +449,11 @@
       ctx.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
       ctx.fillStyle = canvasTheme.highlight;
       ctx.fillRect(x * size + 2, y * size + 2, size - 4, Math.max(2, size * .14));
+      if (document.body.dataset.theme === "retro") {
+        ctx.strokeStyle = "#2b200a";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x * size + 1.5, y * size + 1.5, size - 3, size - 3);
+      }
       ctx.globalAlpha = 1;
     }
 
@@ -470,9 +475,10 @@
       }
       if (gameRunning && !paused && !player.gameOver) {
         let ghostY = player.piece.y;
+        const ghostOpacity = isRetroTheme ? .4 : .22;
         while (valid(player, player.piece, 0, ghostY - player.piece.y + 1)) ghostY++;
         player.piece.matrix.forEach((row, py) => row.forEach((cell, px) => {
-          if (cell) paintBlock(ctx, player.piece.x + px, ghostY + py, originalPiecePalette[player.piece.type], CELL, .22);
+          if (cell) paintBlock(ctx, player.piece.x + px, ghostY + py, originalPiecePalette[player.piece.type], CELL, ghostOpacity);
         }));
         player.piece.matrix.forEach((row, py) => row.forEach((cell, px) => {
           if (cell) paintBlock(ctx, player.piece.x + px, player.piece.y + py, originalPiecePalette[player.piece.type], CELL);
