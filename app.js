@@ -538,20 +538,25 @@
 
     // Resuelve el final de partida y las filas completadas.
     function finishGame(loser) {
-      gameRunning = false;
-      paused = false;
+      const otherPlayer = players[1 - loser.index];
+      const bothPlayersLost = otherPlayer.gameOver;
       heldKeys.clear();
-      syncMusic();
       playSoundEffect("gameOver");
-      const winner = players[1 - loser.index];
       const loserOverlay = document.getElementById(`overlay${loser.index + 1}`);
-      const winnerOverlay = document.getElementById(`overlay${winner.index + 1}`);
       loserOverlay.innerHTML = "<strong>Derrota</strong>";
-      winnerOverlay.innerHTML = "<strong>Victoria</strong>";
       loserOverlay.hidden = false;
-      winnerOverlay.hidden = false;
-      document.getElementById("pauseGame").disabled = true;
-      gameStatus.textContent = `¡${PLAYER_NAMES[winner.index]} gana! ${winner.score.toLocaleString("es")} puntos · ${winner.lines} líneas · Nivel ${winner.level}.`;
+      if (bothPlayersLost) {
+        gameRunning = false;
+        paused = false;
+        syncMusic();
+        const otherOverlay = document.getElementById(`overlay${otherPlayer.index + 1}`);
+        otherOverlay.innerHTML = "<strong>Derrota</strong>";
+        otherOverlay.hidden = false;
+        document.getElementById("pauseGame").disabled = true;
+        gameStatus.textContent = "Las dos partidas terminaron. Reinicien para jugar otra vez.";
+      } else {
+        gameStatus.textContent = `${PLAYER_NAMES[loser.index]} perdió. ${PLAYER_NAMES[otherPlayer.index]} sigue jugando.`;
+      }
       drawAll();
     }
 
