@@ -1,4 +1,4 @@
-    /* Colores y estilos generales de la página. */
+    /* Colores de la estética clásica. */
     :root {
       color-scheme: light;
       font: 16px Arial, sans-serif;
@@ -29,6 +29,7 @@
       background: var(--page-bg);
     }
 
+    /* Colores y tipografía de la estética HxH. */
     body[data-theme="retro"] {
       --page-bg: #8b9225;
       --text-color: #2b200a;
@@ -56,6 +57,7 @@
       font-family: "Courier New", monospace;
     }
 
+    /* Estilos base para la página y los controles. */
     * { box-sizing: border-box; }
     body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--page-bg); color: var(--text-color); }
     button, input, select { font: inherit; color: inherit; }
@@ -93,6 +95,7 @@
     }
     .falling-photo:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
     .falling-photo-image { display: block; width: 100%; height: calc(100% - 24px); flex: none; object-fit: cover; background: var(--photo-placeholder); }
+    /* Fecha que aparece al pie de cada foto. */
     .falling-photo-date {
       display: flex;
       height: 24px;
@@ -102,6 +105,7 @@
       font: .6rem "Segoe Print", "Comic Sans MS", cursive;
       white-space: nowrap;
     }
+    /* Animación de caída y pausa de las fotos. */
     @keyframes photo-fall {
       0% { opacity: 0; transform: translateY(0) rotate(var(--start-rotation)); }
       8%, 92% { opacity: var(--photo-opacity); }
@@ -117,6 +121,7 @@
     #homeScreen, .home-content { pointer-events: none; }
     .home-content h1, .home-content .home-subtitle, .home-content .mode-card { pointer-events: auto; }
     #tetrisScreen, #triviaScreen { pointer-events: auto; }
+    /* Apariencia compartida de los botones. */
     .menu-button, .theme-toggle, .button, .mode-card, .answer {
       border: 1px solid var(--border-color);
       border-radius: 0;
@@ -144,6 +149,7 @@
     /* Títulos y controles del juego. */
     .page-heading { margin: 0 0 20px; text-align: center; }
     .page-heading h2 { margin: 0; font-size: 1.6rem; }
+    /* Distribución de las opciones y controles de la partida. */
     .game-config {
       display: flex;
       justify-content: center;
@@ -169,11 +175,13 @@
     .player-panel + .player-panel { border-left: 1px solid var(--border-color); }
     .player-header { margin-bottom: 12px; }
     .player-header h3 { margin: 0; }
+    /* Alineación del tablero y el HUD de cada persona. */
     .play-area { display: grid; grid-template-columns: minmax(0, 200px) minmax(60px, 78px); justify-content: center; gap: 8px; }
     .player-panel-reversed .play-area { grid-template-columns: minmax(60px, 78px) minmax(0, 200px); align-items: start; }
     .player-panel-reversed .board-wrap { grid-column: 2; grid-row: 1; }
     .player-panel-reversed .side-hud { grid-column: 1; grid-row: 1; align-self: start; }
     .board-wrap { position: relative; width: 100%; max-width: 200px; }
+    /* Cuadrícula del tablero. */
     .board-canvas { display: block; width: 100%; height: auto; border: 1px solid var(--border-color); background: var(--board-bg); }
     /* Efectos que aparecen al completar filas. */
     .line-clear-hearts { position: absolute; inset: 1px; overflow: hidden; pointer-events: none; }
@@ -217,11 +225,15 @@
     .stat span, .stat strong { display: block; }
     .stat strong { margin-top: 3px; }
     .next-piece { width: 100%; max-width: 76px; height: auto; margin-top: 3px; }
+    /* Mantiene el rótulo dentro del HUD en el tema HxH. */
+    body[data-theme="retro"] .next-stat > span { font-size: .65rem; line-height: 1.1; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    /* Ilustraciones que solo aparecen en el tema HxH. */
     .retro-character { display: none; width: 100%; height: auto; image-rendering: pixelated; }
     .game-status { min-height: 20px; margin: 12px 0 0; text-align: center; }
 
     /* Preguntas, respuestas y premios de la trivia. */
     .trivia-panel { max-width: 720px; margin: auto; padding: 22px; border: 1px solid var(--border-color); }
+    /* Marcadores del progreso de la trivia. */
     .trivia-top { display: flex; justify-content: space-between; gap: 12px; }
     .progress-meter { position: relative; height: 42px; margin: 16px 12px 24px; }
     .progress-track { position: absolute; top: 9px; right: 0; left: 0; height: 6px; overflow: hidden; border-radius: 999px; background: var(--progress-track-bg); }
@@ -229,6 +241,7 @@
     .progress-milestone { position: absolute; top: 0; left: var(--milestone-position); z-index: 1; display: grid; justify-items: center; transform: translateX(-50%); }
     .prize-marker-icon { display: grid; width: 24px; height: 24px; place-items: center; border: 1px solid var(--border-color); border-radius: 50%; background: var(--surface); font-size: .8rem; line-height: 1; }
     .prize-marker-label { margin-top: 1px; color: var(--text-color); font-size: .65rem; line-height: 1.2; }
+    /* Presentación de preguntas, respuestas y resultado. */
     .question { min-height: 48px; margin-bottom: 18px; }
     .answers { display: grid; gap: 8px; }
     .answer { width: 100%; text-align: left; }
@@ -238,6 +251,7 @@
     .trivia-footer { display: flex; justify-content: flex-end; }
     .result { text-align: center; }
     .result h3 { margin-top: 0; }
+    .result p { white-space: pre-line; }
 
     /* Ventana para ver una foto en tamaño grande. */
     .photo-preview {
@@ -252,6 +266,7 @@
     }
     .photo-preview::backdrop { background: var(--dialog-backdrop); backdrop-filter: blur(4px); }
     .photo-preview img { display: block; max-width: 100%; max-height: calc(92vh - 90px); margin: auto; object-fit: contain; }
+    /* Botón para cerrar la vista previa. */
     .photo-preview-close {
       position: absolute;
       top: 8px;
@@ -279,7 +294,7 @@
       border: 0;
     }
 
-    /* Estilo pixelado para la estética alternativa. */
+    /* Estilo pixelado para los botones del tema HxH. */
     body[data-theme="retro"] .menu-button,
     body[data-theme="retro"] .theme-toggle,
     body[data-theme="retro"] .button,
@@ -299,6 +314,7 @@
       transform: translate(1px, 1px);
       box-shadow: 2px 2px 0 var(--border-color);
     }
+    /* Paneles con bordes marcados en el tema HxH. */
     body[data-theme="retro"] .game-config,
     body[data-theme="retro"] .boards,
     body[data-theme="retro"] .trivia-panel {
@@ -306,6 +322,7 @@
       background: var(--surface);
       box-shadow: 4px 4px 0 var(--border-color);
     }
+    /* Fondo y detalles pixelados de los tableros y fotos. */
     body[data-theme="retro"] .player-panel { padding-bottom: 0; background: var(--surface); }
     body[data-theme="retro"] .retro-character { display: block; }
     body[data-theme="retro"] .stat,

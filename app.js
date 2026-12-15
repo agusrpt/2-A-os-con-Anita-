@@ -828,15 +828,16 @@
     function showTriviaResult() {
       document.getElementById("triviaPlay").hidden = true;
       document.getElementById("triviaResult").hidden = false;
+      document.getElementById("triviaTitle").hidden = true;
       document.getElementById("progressBar").style.width = "100%";
       document.getElementById("progressTrack").setAttribute("aria-valuenow", String(TRIVIA_QUESTIONS.length));
-      document.getElementById("resultTitle").textContent = `${triviaCorrect} de ${TRIVIA_QUESTIONS.length} recuerdos`;
-      const message = triviaCorrect === TRIVIA_QUESTIONS.length
-        ? "¡Memoria de oro y un corazón enorme! Lo mejor de nuestra historia todavía está por escribirse."
-        : triviaCorrect >= Math.ceil(TRIVIA_QUESTIONS.length * .7)
-          ? "¡Qué bonito equipo hacemos! Hay recuerdos para toda la vida y muchos más por crear."
-          : "Cada recuerdo es una excusa para volver a contarlo. Gracias por hacer que cada capítulo valga la pena.";
-      document.getElementById("resultMessage").textContent = `${message} Te quiero en todas nuestras próximas aventuras.`;
+      document.getElementById("resultTitle").textContent = `${triviaCorrect} de ${TRIVIA_QUESTIONS.length}`;
+      const message = triviaCorrect <= 3
+        ? "re pichi mi amor"
+        : triviaCorrect <= 7
+          ? "Yo te amo mas"
+          : "Gracias por estos dos años hermosos mi amor, sos lo mejor q me paso y lo voy a decir toda la vida, nada alcanza para lo feliz que me haces cada dia, lo mucho q me haces reir y los momentos q me haces vivir. Sos lo mejor que me pudo haber pasado y se que vamos a estar juntos toda la vida.\n\nespero te hayan gustado los regalitos ♥";
+      document.getElementById("resultMessage").textContent = message;
     }
 
     function resetTrivia() {
@@ -844,6 +845,7 @@
       triviaCorrect = 0;
       document.getElementById("triviaPlay").hidden = false;
       document.getElementById("triviaResult").hidden = true;
+      document.getElementById("triviaTitle").hidden = false;
       renderQuestion();
     }
 
