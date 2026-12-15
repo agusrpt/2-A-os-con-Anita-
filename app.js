@@ -28,13 +28,15 @@
       { I: "#b9dce0", O: "#e7c86d", T: "#bc8ebd", S: "#a9c891", Z: "#d98a92", J: "#8da9ce", L: "#e4a775", G: "#9d7c6d" },
       { I: "#a9d1c5", O: "#edbd77", T: "#d49aaf", S: "#c5c986", Z: "#d98279", J: "#9b9ac9", L: "#d7a76c", G: "#a17e70" },
       { I: "#c3a9d8", O: "#e7c57f", T: "#d888a0", S: "#9ec6b1", Z: "#d77983", J: "#8caeca", L: "#e4a578", G: "#947564" },
-      { I: "#9fc8d0", O: "#e5ba72", T: "#c89abc", S: "#a6bd89", Z: "#da8890", J: "#98a4d0", L: "#d69b72", G: "#987661" }
+      { I: "#9fc8d0", O: "#e5ba72", T: "#c89abc", S: "#a6bd89", Z: "#da8890", J: "#98a4d0", L: "#d69b72", G: "#987661" },
+      { I: "#bad0cf", O: "#f0c088", T: "#c5a2c6", S: "#a4cba5", Z: "#e08a85", J: "#91a6d1", L: "#dda079", G: "#9d7c6d" }
     ];
+    const LEVEL_PALETTES = PALETTES.slice(1);
     const COLS = 10;
     const ROWS = 20;
     const CELL = 20;
     const PLAYER_NAMES = ["Anu", "Agu"];
-    // Reproduzco estas pistas locales y genero los efectos de sonido en el navegador.
+    // Reproduzco la pista local y genero las melodías originales y los efectos en el navegador.
     const MUSIC_TRACKS = {
       tetris: {
         label: "Tema de Tetris (Korobeiniki)",
@@ -43,9 +45,25 @@
           { src: "Musica/tetris-korobeiniki.mp3", type: "audio/mpeg" }
         ]
       },
-      hydelic: {
-        label: "Cycle of Silence — Hydelic",
-        sources: [{ src: "Musica/cycle-of-silence-hydelic.mp3", type: "audio/mpeg" }]
+      brisa: {
+        label: "Brisa tranquila",
+        bpm: 58,
+        bars: [
+          { chord: [48, 55, 59, 64], melody: [[72, 0, 1.5], [76, 2, 1.5]] },
+          { chord: [45, 52, 55, 60], melody: [[79, 0, 1], [76, 1.5, 1.25], [72, 3, .8]] },
+          { chord: [41, 48, 52, 57], melody: [[77, .5, 1.5], [76, 2.5, 1]] },
+          { chord: [43, 50, 54, 59], melody: [[74, 0, 1.5], [71, 2, 1], [67, 3.25, .6]] }
+        ]
+      },
+      atardecer: {
+        label: "Atardecer sereno",
+        bpm: 54,
+        bars: [
+          { chord: [38, 45, 53, 60], melody: [[74, 0, 1.5], [77, 2, 1.5]] },
+          { chord: [34, 41, 50, 57], melody: [[77, 0, 1], [74, 1.5, 1.25], [72, 3, .8]] },
+          { chord: [41, 48, 52, 57], melody: [[69, .5, 1.5], [72, 2.5, 1]] },
+          { chord: [36, 43, 50, 55], melody: [[74, 0, 1.5], [72, 2, 1], [67, 3.25, .6]] }
+        ]
       }
     };
     const SOUND_EFFECTS = {
@@ -77,6 +95,8 @@
     let activeScreen = "home";
     let audioContext = null;
     let musicRequestId = 0;
+    let generatedMusicTimer = null;
+    const generatedMusicSources = new Set();
     let audioWarningShown = false;
     let remainingPhotos = [];
     let photoSpawnTimer = null;
@@ -131,6 +151,50 @@
       oscillator.stop(startAt + duration);
     }
 
+    function playMusicNote(context, midiNote, startAt, duration, volume, waveform) {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const release = Math.min(.6, duration / 3);
+      oscillator.type = waveform;
+      oscillator.frequency.setValueAtTime(440 * 2 ** ((midiNote - 69) / 12), startAt);
+      gain.gain.setValueAtTime(.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(volume, startAt + Math.min(.08, duration / 4));
+      gain.gain.setValueAtTime(volume, startAt + duration - release);
+      gain.gain.exponentialRampToValueAtTime(.0001, startAt + duration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.onended = () => {
+        generatedMusicSources.delete(oscillator);
+        oscillator.disconnect();
+        gain.disconnect();
+      };
+      generatedMusicSources.add(oscillator);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + duration);
+    }
+
+    function playGeneratedMusic(track, requestId) {
+      const context = getAudioContext();
+      if (!context) return;
+      const beatDuration = 60 / track.bpm;
+      const barDuration = beatDuration * 4;
+      let barIndex = 0;
+
+      function playBar() {
+        if (requestId !== musicRequestId) return;
+        const startAt = context.currentTime + .1;
+        const bar = track.bars[barIndex];
+        bar.chord.forEach(note => playMusicNote(context, note, startAt, barDuration, .009, "sine"));
+        bar.melody.forEach(([note, beat, duration]) => {
+          playMusicNote(context, note, startAt + beat * beatDuration, duration * beatDuration, .026, "triangle");
+        });
+        barIndex = (barIndex + 1) % track.bars.length;
+        generatedMusicTimer = window.setTimeout(playBar, barDuration * 1000);
+      }
+
+      playBar();
+    }
+
     function playSoundEffect(name) {
       if (!soundEffectsToggle.checked) return;
       const context = getAudioContext();
@@ -142,6 +206,12 @@
 
     function stopMusic() {
       musicRequestId++;
+      if (generatedMusicTimer !== null) {
+        window.clearTimeout(generatedMusicTimer);
+        generatedMusicTimer = null;
+      }
+      generatedMusicSources.forEach(source => source.stop());
+      generatedMusicSources.clear();
       musicPlayer.pause();
       musicPlayer.replaceChildren();
       musicPlayer.removeAttribute("src");
@@ -153,6 +223,10 @@
       const track = MUSIC_TRACKS[musicTrackSelector.value];
       if (!track || !gameRunning || paused || activeScreen !== "tetris") return;
       const requestId = musicRequestId;
+      if (track.bars) {
+        playGeneratedMusic(track, requestId);
+        return;
+      }
       track.sources.forEach(sourceInfo => {
         const source = document.createElement("source");
         source.src = sourceInfo.src;
@@ -291,21 +365,31 @@
     });
 
     function newBoard() { return Array.from({ length: ROWS }, () => Array(COLS).fill(null)); }
-    function randomType() {
-      const types = Object.keys(PIECES);
-      return types[Math.floor(Math.random() * types.length)];
+    let pieceSequence = [];
+    function nextPieceType(player) {
+      while (pieceSequence.length <= player.pieceIndex) {
+        const bag = Object.keys(PIECES);
+        for (let index = bag.length - 1; index > 0; index--) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [bag[index], bag[swapIndex]] = [bag[swapIndex], bag[index]];
+        }
+        pieceSequence.push(...bag);
+      }
+      return pieceSequence[player.pieceIndex++];
     }
     function makePiece(type) {
       const matrix = PIECES[type].map(row => row.slice());
       return { type, matrix, x: Math.floor((COLS - matrix[0].length) / 2), y: 0 };
     }
     function newPlayer(index) {
-      const next = randomType();
-      return {
-        board: newBoard(), piece: makePiece(randomType()), next,
+      const player = {
+        board: newBoard(), pieceIndex: 0, piece: null, next: null,
         score: 0, lines: 0, level: 1, dropTimer: 0, repeatTimer: 0,
         gameOver: false, index
       };
+      player.piece = makePiece(nextPieceType(player));
+      player.next = nextPieceType(player);
+      return player;
     }
 
     let players = [newPlayer(0), newPlayer(1)];
@@ -326,7 +410,8 @@
     function drawPlayer(player) {
       const canvas = document.getElementById(`board${player.index + 1}`);
       const ctx = canvas.getContext("2d");
-      const palette = PALETTES[(player.level - 1) % PALETTES.length];
+      const levelPalette = LEVEL_PALETTES[(player.level - 1) % LEVEL_PALETTES.length];
+      const originalPiecePalette = PALETTES[0];
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -334,17 +419,17 @@
         for (let x = 0; x < COLS; x++) {
           ctx.strokeStyle = "#eadde0";
           ctx.strokeRect(x * CELL, y * CELL, CELL, CELL);
-          if (player.board[y][x]) paintBlock(ctx, x, y, palette[player.board[y][x]], CELL);
+          if (player.board[y][x]) paintBlock(ctx, x, y, levelPalette[player.board[y][x]], CELL);
         }
       }
       if (gameRunning && !paused && !player.gameOver) {
         let ghostY = player.piece.y;
         while (valid(player, player.piece, 0, ghostY - player.piece.y + 1)) ghostY++;
         player.piece.matrix.forEach((row, py) => row.forEach((cell, px) => {
-          if (cell) paintBlock(ctx, player.piece.x + px, ghostY + py, palette[player.piece.type], CELL, .22);
+          if (cell) paintBlock(ctx, player.piece.x + px, ghostY + py, originalPiecePalette[player.piece.type], CELL, .22);
         }));
         player.piece.matrix.forEach((row, py) => row.forEach((cell, px) => {
-          if (cell) paintBlock(ctx, player.piece.x + px, player.piece.y + py, palette[player.piece.type], CELL);
+          if (cell) paintBlock(ctx, player.piece.x + px, player.piece.y + py, originalPiecePalette[player.piece.type], CELL);
         }));
       }
       const nextCanvas = document.getElementById(`next${player.index + 1}`);
@@ -357,7 +442,7 @@
       const offsetX = (nextCanvas.width - nextMatrix[0].length * CELL) / 2 / CELL;
       const offsetY = (nextCanvas.height - nextMatrix.length * CELL) / 2 / CELL;
       nextMatrix.forEach((row, y) => row.forEach((cell, x) => {
-        if (cell) paintBlock(nextCtx, offsetX + x, offsetY + y, palette[player.next], CELL);
+        if (cell) paintBlock(nextCtx, offsetX + x, offsetY + y, levelPalette[player.next], CELL);
       }));
       document.getElementById(`score${player.index + 1}`).textContent = player.score.toLocaleString("es");
       document.getElementById(`lines${player.index + 1}`).textContent = player.lines;
@@ -507,7 +592,7 @@
 
     function spawnPiece(player) {
       player.piece = makePiece(player.next);
-      player.next = randomType();
+      player.next = nextPieceType(player);
       if (!valid(player, player.piece)) {
         player.gameOver = true;
         finishGame(player);
@@ -517,6 +602,7 @@
     function drawAll() { players.forEach(drawPlayer); }
 
     function startGame() {
+      pieceSequence = [];
       players = [newPlayer(0), newPlayer(1)];
       gameRunning = true;
       paused = false;
