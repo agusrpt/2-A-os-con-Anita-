@@ -5,24 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#6e293d">
   <meta name="application-version" content="v1">
-  <title>2 Años Juntos · Nuestra aventura · v1</title>
+  <!-- También cambio este texto si quiero actualizar el título que aparece en la pestaña. -->
+  <title>Anu y Agus 2 años</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <button class="menu-button" id="homeButton" type="button" aria-label="Volver al menú principal">⌂ &nbsp; Menú principal</button>
+    <button class="menu-button" id="homeButton" type="button" aria-label="Volver al menú principal" title="Volver al menú principal">←</button>
   </header>
+
+  <!-- Dejo las fotos detrás de la portada para poder abrir cualquiera mientras cae. -->
+  <div id="photoCascade" class="photo-cascade" role="group" aria-label="Fotos de Anu y Agus; selecciona una para verla"></div>
 
   <main>
     <section id="homeScreen" class="screen home-card" aria-labelledby="mainTitle">
       <div class="home-content">
-        <h1 id="mainTitle"><input id="titleInput" class="title-input" aria-label="Título editable" value="2 Años Juntos"></h1>
+        <!-- Cambio este texto directamente en el HTML cuando quiero actualizar el título. -->
+        <h1 id="mainTitle">𝑨𝒏𝒖 𝒚 𝑨𝒈𝒖𝒔 𝟐 𝑨ñ𝒐𝒔</h1>
+        <!-- Este es el subtítulo de nuestra página; dejo el corazón como adorno visual. -->
+        <p class="home-subtitle">Pruebas q yo te amo más <span aria-hidden="true">♥</span></p>
         <div class="mode-list">
           <button class="mode-card" id="openTetris" type="button">
-            <strong>Tetris VS Local</strong>
+            <strong>Anu vs Agu</strong>
           </button>
           <button class="mode-card" id="openTrivia" type="button">
-            <strong>Trivia de la Relación</strong>
+            <strong>Preguntas y respuestas</strong>
           </button>
         </div>
       </div>
@@ -30,10 +37,18 @@
 
     <section id="tetrisScreen" class="screen" hidden aria-labelledby="tetrisTitle">
       <div class="page-heading">
-        <h2 id="tetrisTitle">Tetris VS Local</h2>
+        <h2 id="tetrisTitle">Anu vs Agu</h2>
       </div>
       <div class="panel game-config">
         <label class="toggle-label"><input id="attackToggle" type="checkbox"> Ataque al rival (líneas basura)</label>
+        <label class="music-label" for="musicTrack">Música
+          <select id="musicTrack">
+            <option value="tetris">Tema de Tetris (Korobeiniki)</option>
+            <option value="hydelic">Cycle of Silence — Hydelic</option>
+            <option value="off">Sin música</option>
+          </select>
+        </label>
+        <label class="toggle-label"><input id="soundEffectsToggle" type="checkbox" checked> Efectos de sonido</label>
         <div class="game-actions">
           <button id="startGame" class="button button-primary button-small" type="button">Empezar partida</button>
           <button id="pauseGame" class="button button-small" type="button" disabled>Pausar</button>
@@ -41,13 +56,13 @@
         </div>
       </div>
       <div class="boards">
-        <article class="panel player-panel" aria-label="Tablero del jugador uno">
+        <article class="panel player-panel" aria-label="Tablero de Anu">
           <div class="player-header">
-            <h3>Jugador 1</h3>
+            <h3>Anu</h3>
           </div>
           <div class="play-area">
             <div class="board-wrap">
-              <canvas id="board1" class="board-canvas" width="200" height="400" aria-label="Tablero de Tetris del jugador uno"></canvas>
+              <canvas id="board1" class="board-canvas" width="200" height="400" aria-label="Tablero de Tetris de Anu"></canvas>
               <div id="hearts1" class="line-clear-hearts" aria-hidden="true"></div>
               <div id="overlay1" class="board-overlay" hidden></div>
             </div>
@@ -55,17 +70,17 @@
               <div class="stat"><span>Puntaje</span><strong id="score1">0</strong></div>
               <div class="stat"><span>Líneas</span><strong id="lines1">0</strong></div>
               <div class="stat"><span>Nivel</span><strong id="level1">1</strong></div>
-              <div class="stat"><span>Siguiente</span><canvas id="next1" class="next-piece" width="96" height="96" aria-label="Siguiente pieza del jugador uno"></canvas></div>
+              <div class="stat"><span>Siguiente</span><canvas id="next1" class="next-piece" width="96" height="96" aria-label="Siguiente pieza de Anu"></canvas></div>
             </div>
           </div>
         </article>
-        <article class="panel player-panel" aria-label="Tablero del jugador dos">
+        <article class="panel player-panel" aria-label="Tablero de Agu">
           <div class="player-header">
-            <h3>Jugador 2</h3>
+            <h3>Agu</h3>
           </div>
           <div class="play-area">
             <div class="board-wrap">
-              <canvas id="board2" class="board-canvas" width="200" height="400" aria-label="Tablero de Tetris del jugador dos"></canvas>
+              <canvas id="board2" class="board-canvas" width="200" height="400" aria-label="Tablero de Tetris de Agu"></canvas>
               <div id="hearts2" class="line-clear-hearts" aria-hidden="true"></div>
               <div id="overlay2" class="board-overlay" hidden></div>
             </div>
@@ -73,7 +88,7 @@
               <div class="stat"><span>Puntaje</span><strong id="score2">0</strong></div>
               <div class="stat"><span>Líneas</span><strong id="lines2">0</strong></div>
               <div class="stat"><span>Nivel</span><strong id="level2">1</strong></div>
-              <div class="stat"><span>Siguiente</span><canvas id="next2" class="next-piece" width="96" height="96" aria-label="Siguiente pieza del jugador dos"></canvas></div>
+              <div class="stat"><span>Siguiente</span><canvas id="next2" class="next-piece" width="96" height="96" aria-label="Siguiente pieza de Agu"></canvas></div>
             </div>
           </div>
         </article>
@@ -83,7 +98,7 @@
 
     <section id="triviaScreen" class="screen" hidden aria-labelledby="triviaTitle">
       <div class="page-heading">
-        <h2 id="triviaTitle">Trivia de la Relación</h2>
+        <h2 id="triviaTitle">Preguntas y respuestas</h2>
       </div>
       <div class="panel trivia-panel">
         <div id="triviaPlay">
@@ -105,6 +120,15 @@
     </section>
   </main>
 
+  <audio id="backgroundMusic" preload="none" loop aria-hidden="true"></audio>
+  <dialog id="photoPreview" class="photo-preview" aria-labelledby="photoPreviewTitle">
+    <button id="closePhotoPreview" class="photo-preview-close" type="button" aria-label="Cerrar vista previa">×</button>
+    <h2 id="photoPreviewTitle" class="visually-hidden">Vista previa de la foto</h2>
+    <img id="previewPhoto" alt="">
+    <p id="photoCaption" class="photo-caption"></p>
+  </dialog>
+
+  <script src="photo-list.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

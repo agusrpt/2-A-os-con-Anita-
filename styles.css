@@ -7,13 +7,61 @@
 
     * { box-sizing: border-box; }
     body { min-width: 320px; min-height: 100vh; margin: 0; background: #fff; color: #70263b; }
-    button, input { font: inherit; color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
     button { cursor: pointer; }
     button:focus-visible, input:focus-visible { outline: 2px solid #70263b; outline-offset: 2px; }
     [hidden] { display: none !important; }
 
-    .topbar { width: min(1000px, calc(100% - 32px)); margin: auto; padding: 16px 0; display: flex; justify-content: flex-end; }
-    main { width: min(1000px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 48px; }
+    .photo-cascade {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    /* Armo cada foto como una Polaroid y dejo la fecha en el margen blanco. */
+    .falling-photo {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: min(24vw, 120px);
+      padding: 7px 7px 0;
+      border: 0;
+      border-radius: 2px;
+      color: #51443c;
+      background: #fff;
+      opacity: .9;
+      box-shadow: 0 4px 18px #3a172966;
+      cursor: zoom-in;
+      pointer-events: auto;
+      animation: photo-fall var(--fall-duration) linear forwards;
+    }
+    .falling-photo:focus-visible { outline: 3px solid #d94f73; outline-offset: 3px; }
+    .falling-photo-image { display: block; width: 100%; height: calc(100% - 24px); flex: none; object-fit: cover; background: #f8f3f4; }
+    .falling-photo-date {
+      display: flex;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font: .6rem "Segoe Print", "Comic Sans MS", cursive;
+      white-space: nowrap;
+    }
+    @keyframes photo-fall {
+      0% { opacity: 0; transform: translateY(0) rotate(var(--start-rotation)); }
+      8%, 92% { opacity: .9; }
+      100% { opacity: 0; transform: translateY(var(--fall-distance)) rotate(var(--end-rotation)); }
+    }
+    .photo-cascade-paused .falling-photo { animation-play-state: paused; }
+
+    .topbar { position: relative; z-index: 1; width: min(1000px, calc(100% - 32px)); margin: auto; padding: 16px 0; display: flex; justify-content: flex-end; pointer-events: none; }
+    .menu-button { pointer-events: auto; }
+    .menu-button { display: grid; width: 42px; height: 40px; padding: 0; place-items: center; font-size: 1.3rem; }
+    main { position: relative; z-index: 1; width: min(1000px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 48px; pointer-events: none; }
+    #homeScreen, .home-content { pointer-events: none; }
+    .home-content h1, .home-content .home-subtitle, .home-content .mode-card { pointer-events: auto; }
+    #tetrisScreen, #triviaScreen { pointer-events: auto; }
     .menu-button, .button, .mode-card, .answer {
       border: 1px solid #70263b;
       border-radius: 0;
@@ -26,21 +74,14 @@
     .button-small { padding: 8px 12px; }
     .screen { width: 100%; }
 
-    .home-card { padding: 70px 0; text-align: center; }
-    .home-content { width: min(680px, 100%); margin: 0 auto; }
-    h1 { margin: 0 0 42px; }
-    .title-input {
-      width: 100%;
-      border: 0;
-      padding: 0;
-      color: #70263b;
-      background: #fff;
-      font-size: clamp(2rem, 7vw, 4rem);
-      font-weight: 700;
-      text-align: center;
-    }
+    .home-card { padding: 44px 0; text-align: center; }
+    .home-content { width: min(580px, 100%); margin: 0 auto; }
+    h1 { margin: 0; }
+    .home-content h1 { margin-bottom: 10px; font-size: clamp(1.8rem, 5vw, 3.2rem); }
+    .home-subtitle { margin: 0 0 30px; font-size: clamp(.95rem, 2.4vw, 1.2rem); }
+    .home-subtitle span { color: #d94f73; }
     .mode-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .mode-card { min-height: 120px; font-size: 1.1rem; }
+    .mode-card { min-height: 96px; font-size: 1rem; }
     .mode-card strong { font-weight: 600; }
 
     .page-heading { margin: 0 0 20px; text-align: center; }
@@ -57,6 +98,8 @@
     }
     .toggle-label { display: inline-flex; align-items: center; gap: 8px; }
     .toggle-label input { accent-color: #70263b; }
+    .music-label { display: inline-flex; align-items: center; gap: 8px; }
+    .music-label select { padding: 7px 10px; border: 1px solid #70263b; border-radius: 0; background: #fff; }
     .game-actions { display: flex; gap: 8px; }
     .boards {
       display: grid;
@@ -71,6 +114,21 @@
     .board-wrap { position: relative; width: 100%; max-width: 200px; }
     .board-canvas { display: block; width: 100%; height: auto; border: 1px solid #70263b; background: #fff; }
     .line-clear-hearts { position: absolute; inset: 1px; overflow: hidden; pointer-events: none; }
+    /* Enmarco con luz las filas completas antes de mostrar los corazones. */
+    .line-clear-flash {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 5%;
+      border: 2px solid #ff7898;
+      box-shadow: inset 0 0 12px #ff7898, 0 0 14px #ff7898;
+      animation: line-border-glow .55s ease-out forwards;
+    }
+    @keyframes line-border-glow {
+      0% { opacity: 0; transform: scaleX(.35); }
+      25% { opacity: 1; transform: scaleX(1); }
+      100% { opacity: 0; transform: scaleX(1); }
+    }
     .heart-particle {
       position: absolute;
       color: #d94f73;
@@ -111,9 +169,47 @@
     .result { text-align: center; }
     .result h3 { margin-top: 0; }
 
+    .photo-preview {
+      position: relative;
+      width: min(92vw, 960px);
+      max-width: none;
+      max-height: 92vh;
+      padding: 24px;
+      border: 1px solid #70263b;
+      color: #70263b;
+      background: #fffaf8;
+    }
+    .photo-preview::backdrop { background: #24121bd9; backdrop-filter: blur(4px); }
+    .photo-preview img { display: block; max-width: 100%; max-height: calc(92vh - 90px); margin: auto; object-fit: contain; }
+    .photo-preview-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid #70263b;
+      border-radius: 50%;
+      background: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .photo-caption { margin: 12px 0 0; text-align: center; overflow-wrap: anywhere; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     @media (max-width: 680px) {
       main { padding-top: 8px; }
-      .home-card { padding: 42px 0; }
+      .home-card { padding: 34px 0; }
       .mode-list, .boards { grid-template-columns: 1fr; }
       .player-panel + .player-panel { border-top: 1px solid #70263b; border-left: 0; }
       .player-panel { width: min(100%, 365px); margin: auto; }
@@ -122,5 +218,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .heart-particle { animation-duration: .01ms; }
+      .line-clear-flash, .heart-particle { animation-duration: .01ms; }
+      .falling-photo { animation-duration: 24s; }
     }
