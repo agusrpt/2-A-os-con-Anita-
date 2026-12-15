@@ -1,9 +1,9 @@
     "use strict";
 
-    // Personaliza cada pregunta, sus cuatro opciones, correctIndex (de 0 a 3) y note.
-    // Conserva exactamente diez objetos y cuatro opciones por pregunta para mantener el flujo.
+    // Cambio aquí las preguntas, opciones, respuesta correcta y nota para personalizar la trivia.
+    // correctIndex empieza en 0; cada pregunta puede tener la cantidad de opciones que quiera.
     const TRIVIA_QUESTIONS = [
-      { question: "¿Dónde fue nuestra primera cita?", options: ["En ese café pequeñito del centro", "En el cine de siempre", "En una caminata junto al río", "En casa, cocinando juntos"], correctIndex: 0, note: "El comienzo de una historia que todavía nos encanta contar." },
+      { question: "Cuando fue nuestra primera cita?", options: ["19 de octubre de 2024", "21 de octubre de 2024", "14 de octubre de 2024", "17 de octubre de 2024"], correctIndex: 0, note: "el 19 nos juntamos por primera vez amorcito, fuimos a jugar al pool despues q te tire un re chamuyo para jugar plato ( todo planeado )." },
       { question: "¿Cuál es ese lugar al que siempre nos gusta volver?", options: ["La plaza de nuestro primer paseo", "Nuestra cafetería favorita", "La playa de las vacaciones", "El parque cerca de casa"], correctIndex: 1, note: "Los lugares favoritos se vuelven aún mejores cuando vamos juntos." },
       { question: "¿Qué comida terminamos eligiendo una y otra vez?", options: ["Pizza para compartir", "Sushi para una noche especial", "Tacos con todo", "Pasta hecha en casa"], correctIndex: 0, note: "Nuestra orden de siempre sabe a plan perfecto." },
       { question: "¿Qué película o serie sentimos como muy nuestra?", options: ["Una comedia que ya vimos mil veces", "Esa serie de misterio que maratoneamos", "Una película romántica de domingo", "Un documental que nos sorprendió"], correctIndex: 1, note: "Compartir pantalla también es compartir un recuerdo." },
@@ -33,11 +33,53 @@
     const COLS = 10;
     const ROWS = 20;
     const CELL = 20;
+    const PLAYER_NAMES = ["Anu", "Agu"];
+    // Reproduzco estas pistas locales y genero los efectos de sonido en el navegador.
+    const MUSIC_TRACKS = {
+      tetris: {
+        label: "Tema de Tetris (Korobeiniki)",
+        sources: [
+          { src: "Musica/tetris-korobeiniki.ogg", type: "audio/ogg" },
+          { src: "Musica/tetris-korobeiniki.mp3", type: "audio/mpeg" }
+        ]
+      },
+      hydelic: {
+        label: "Cycle of Silence — Hydelic",
+        sources: [{ src: "Musica/cycle-of-silence-hydelic.mp3", type: "audio/mpeg" }]
+      }
+    };
+    const SOUND_EFFECTS = {
+      move: [{ frequency: 392, duration: .045, waveform: "square", volume: .012 }],
+      rotate: [{ frequency: 587, duration: .08, waveform: "triangle", volume: .025 }],
+      lock: [{ frequency: 196, duration: .1, waveform: "triangle", volume: .03 }],
+      line: [
+        { frequency: 523, duration: .12, delay: 0 },
+        { frequency: 659, duration: .12, delay: .09 },
+        { frequency: 784, duration: .18, delay: .18 }
+      ],
+      gameOver: [
+        { frequency: 392, duration: .16, delay: 0 },
+        { frequency: 330, duration: .18, delay: .12 },
+        { frequency: 262, duration: .25, delay: .25 }
+      ]
+    };
     const homeScreen = document.getElementById("homeScreen");
     const tetrisScreen = document.getElementById("tetrisScreen");
     const triviaScreen = document.getElementById("triviaScreen");
     const gameStatus = document.getElementById("gameStatus");
+    const musicTrackSelector = document.getElementById("musicTrack");
+    const soundEffectsToggle = document.getElementById("soundEffectsToggle");
+    const musicPlayer = document.getElementById("backgroundMusic");
+    const photoCascade = document.getElementById("photoCascade");
+    const photoPreview = document.getElementById("photoPreview");
+    const previewPhoto = document.getElementById("previewPhoto");
+    const photoCaption = document.getElementById("photoCaption");
     let activeScreen = "home";
+    let audioContext = null;
+    let musicRequestId = 0;
+    let audioWarningShown = false;
+    let remainingPhotos = [];
+    let photoSpawnTimer = null;
 
     function showScreen(name) {
       activeScreen = name;
@@ -45,6 +87,9 @@
       tetrisScreen.hidden = name !== "tetris";
       triviaScreen.hidden = name !== "trivia";
       if (name !== "tetris") heldKeys.clear();
+      syncMusic();
+      if (name === "home") startPhotoCascade();
+      else stopPhotoCascade();
     }
 
     document.getElementById("homeButton").addEventListener("click", () => showScreen("home"));
@@ -52,6 +97,197 @@
     document.getElementById("openTrivia").addEventListener("click", () => {
       resetTrivia();
       showScreen("trivia");
+    });
+
+    function getAudioContext() {
+      if (!window.AudioContext) {
+        if (!audioWarningShown) {
+          gameStatus.textContent = "Este navegador no permite reproducir audio.";
+          audioWarningShown = true;
+        }
+        return null;
+      }
+      if (!audioContext) audioContext = new window.AudioContext();
+      if (audioContext.state === "suspended") {
+        audioContext.resume().catch(error => {
+          console.error("No pude activar el audio del juego:", error);
+          gameStatus.textContent = "No pude activar el audio del juego.";
+        });
+      }
+      return audioContext;
+    }
+
+    function playTone(context, frequency, duration, waveform, volume, delay = 0) {
+      const startAt = context.currentTime + delay;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = waveform;
+      oscillator.frequency.setValueAtTime(frequency, startAt);
+      gain.gain.setValueAtTime(volume, startAt);
+      gain.gain.exponentialRampToValueAtTime(.001, startAt + duration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + duration);
+    }
+
+    function playSoundEffect(name) {
+      if (!soundEffectsToggle.checked) return;
+      const context = getAudioContext();
+      if (!context) return;
+      SOUND_EFFECTS[name].forEach(note => {
+        playTone(context, note.frequency, note.duration, note.waveform || "square", note.volume || .025, note.delay || 0);
+      });
+    }
+
+    function stopMusic() {
+      musicRequestId++;
+      musicPlayer.pause();
+      musicPlayer.replaceChildren();
+      musicPlayer.removeAttribute("src");
+      musicPlayer.load();
+    }
+
+    function syncMusic() {
+      stopMusic();
+      const track = MUSIC_TRACKS[musicTrackSelector.value];
+      if (!track || !gameRunning || paused || activeScreen !== "tetris") return;
+      const requestId = musicRequestId;
+      track.sources.forEach(sourceInfo => {
+        const source = document.createElement("source");
+        source.src = sourceInfo.src;
+        source.type = sourceInfo.type;
+        musicPlayer.append(source);
+      });
+      musicPlayer.volume = .35;
+      musicPlayer.load();
+      const playRequest = musicPlayer.play();
+      if (playRequest) {
+        playRequest.catch(error => {
+          if (requestId !== musicRequestId || error.name === "AbortError") return;
+          console.error(`No pude reproducir ${track.label}:`, error);
+          gameStatus.textContent = `No pude reproducir ${track.label}.`;
+        });
+      }
+    }
+
+    function nextPhoto() {
+      if (!remainingPhotos.length) {
+        remainingPhotos = PHOTO_FILES.slice();
+        for (let index = remainingPhotos.length - 1; index > 0; index--) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [remainingPhotos[index], remainingPhotos[swapIndex]] = [remainingPhotos[swapIndex], remainingPhotos[index]];
+        }
+      }
+      return remainingPhotos.pop();
+    }
+
+    // Saco la fecha del nombre para que cada foto lleve su propio recuerdo.
+    function photoDateFromName(photoName) {
+      const compactDate = photoName.match(/(?:^|[^\d])((?:19|20)\d{2})(\d{2})(\d{2})(?=[^\d]|$)/);
+      const separatedDate = photoName.match(/(?:^|[^\d])((?:19|20)\d{2})[-_](\d{2})[-_](\d{2})(?=[^\d]|$)/);
+      const dayFirstDate = photoName.match(/(?:^|[^\d])(\d{2})[-_](\d{2})[-_](\d{2,4})(?=[^\d]|$)/);
+      let year;
+      let month;
+      let day;
+      if (compactDate) [, year, month, day] = compactDate;
+      else if (separatedDate) [, year, month, day] = separatedDate;
+      else if (dayFirstDate) {
+        [, day, month, year] = dayFirstDate;
+        if (year.length === 2) year = `20${year}`;
+      } else return "";
+
+      const date = new Date(Number(year), Number(month) - 1, Number(day));
+      if (date.getFullYear() !== Number(year) || date.getMonth() !== Number(month) - 1 || date.getDate() !== Number(day)) {
+        return "";
+      }
+      return new Intl.DateTimeFormat("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" }).format(date);
+    }
+
+    function openPhotoPreview(photo) {
+      photoCascade.classList.add("photo-cascade-paused");
+      previewPhoto.src = photo.src;
+      previewPhoto.alt = photo.dataset.photoName;
+      photoCaption.textContent = photo.dataset.photoCaption;
+      photoPreview.showModal();
+    }
+
+    function spawnFallingPhoto() {
+      if (activeScreen !== "home" || photoCascade.hidden) {
+        photoSpawnTimer = null;
+        return;
+      }
+      if (!PHOTO_FILES.length) {
+        console.error("No encontré imágenes para la cascada de la portada.");
+        photoSpawnTimer = null;
+        return;
+      }
+      if (photoCascade.childElementCount < 14) {
+        const photoPath = nextPhoto();
+        const photoName = photoPath.split("/").pop();
+        const dateCaption = photoDateFromName(photoName);
+        const photo = document.createElement("button");
+        const image = document.createElement("img");
+        const caption = document.createElement("span");
+        const width = Math.min(105, Math.max(58, window.innerWidth * (.075 + Math.random() * .025)));
+        const height = width * (.72 + Math.random() * .5);
+        const cardWidth = width + 14;
+        const cardHeight = height + 31;
+        const startingRotation = Math.random() * 36 - 18;
+        photo.type = "button";
+        photo.className = "falling-photo";
+        photo.setAttribute("aria-label", `Abrir foto ${dateCaption || photoName}`);
+        photo.dataset.photoName = photoName;
+        photo.dataset.photoCaption = dateCaption;
+        photo.draggable = false;
+        image.className = "falling-photo-image";
+        image.alt = "";
+        image.dataset.photoName = photoName;
+        image.dataset.photoCaption = dateCaption;
+        caption.className = "falling-photo-date";
+        caption.textContent = dateCaption;
+        photo.append(image, caption);
+        photo.style.width = `${cardWidth}px`;
+        photo.style.height = `${cardHeight}px`;
+        photo.style.left = `${Math.random() * Math.max(0, window.innerWidth - cardWidth)}px`;
+        photo.style.top = `${-cardHeight - Math.random() * 120}px`;
+        photo.style.setProperty("--fall-duration", `${18 + Math.random() * 10}s`);
+        photo.style.setProperty("--fall-distance", `${window.innerHeight + cardHeight + 200}px`);
+        photo.style.setProperty("--start-rotation", `${startingRotation}deg`);
+        photo.style.setProperty("--end-rotation", `${startingRotation + Math.random() * 48 - 24}deg`);
+        photo.style.animationPlayState = "paused";
+        image.addEventListener("load", () => {
+          photo.style.animationPlayState = photoCascade.classList.contains("photo-cascade-paused") ? "paused" : "running";
+        }, { once: true });
+        image.addEventListener("error", () => {
+          console.error(`No pude cargar la foto ${photoPath}.`);
+          photo.remove();
+        }, { once: true });
+        photo.addEventListener("click", () => openPhotoPreview(image));
+        photo.addEventListener("animationend", () => photo.remove(), { once: true });
+        image.src = photoPath;
+        photoCascade.append(photo);
+      }
+      photoSpawnTimer = window.setTimeout(spawnFallingPhoto, 700 + Math.random() * 600);
+    }
+
+    function startPhotoCascade() {
+      photoCascade.hidden = false;
+      if (photoSpawnTimer === null) spawnFallingPhoto();
+    }
+
+    function stopPhotoCascade() {
+      photoCascade.hidden = true;
+      if (photoSpawnTimer !== null) {
+        window.clearTimeout(photoSpawnTimer);
+        photoSpawnTimer = null;
+      }
+    }
+
+    document.getElementById("closePhotoPreview").addEventListener("click", () => photoPreview.close());
+    photoPreview.addEventListener("close", () => photoCascade.classList.remove("photo-cascade-paused"));
+    photoPreview.addEventListener("click", event => {
+      if (event.target === photoPreview) photoPreview.close();
     });
 
     function newBoard() { return Array.from({ length: ROWS }, () => Array(COLS).fill(null)); }
@@ -117,8 +353,9 @@
       nextCtx.fillStyle = "#fffaf5";
       nextCtx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
       const nextMatrix = PIECES[player.next];
-      const offsetX = Math.floor((nextCanvas.width / CELL - nextMatrix[0].length) / 2);
-      const offsetY = Math.floor((nextCanvas.height / CELL - nextMatrix.length) / 2);
+      // Centro la vista previa en píxeles para alinear bien todas las piezas.
+      const offsetX = (nextCanvas.width - nextMatrix[0].length * CELL) / 2 / CELL;
+      const offsetY = (nextCanvas.height - nextMatrix.length * CELL) / 2 / CELL;
       nextMatrix.forEach((row, y) => row.forEach((cell, x) => {
         if (cell) paintBlock(nextCtx, offsetX + x, offsetY + y, palette[player.next], CELL);
       }));
@@ -155,15 +392,18 @@
         if (valid(player, player.piece, kick, 0, rotated)) {
           player.piece.x += kick;
           player.piece.matrix = rotated;
-          break;
+          return true;
         }
       }
+      return false;
     }
 
     function finishGame(loser) {
       gameRunning = false;
       paused = false;
       heldKeys.clear();
+      syncMusic();
+      playSoundEffect("gameOver");
       const winner = players[1 - loser.index];
       const loserOverlay = document.getElementById(`overlay${loser.index + 1}`);
       const winnerOverlay = document.getElementById(`overlay${winner.index + 1}`);
@@ -172,7 +412,7 @@
       loserOverlay.hidden = false;
       winnerOverlay.hidden = false;
       document.getElementById("pauseGame").disabled = true;
-      gameStatus.textContent = `¡Jugador ${winner.index + 1} gana! ${winner.score.toLocaleString("es")} puntos · ${winner.lines} líneas · Nivel ${winner.level}.`;
+      gameStatus.textContent = `¡${PLAYER_NAMES[winner.index]} gana! ${winner.score.toLocaleString("es")} puntos · ${winner.lines} líneas · Nivel ${winner.level}.`;
       drawAll();
     }
 
@@ -198,7 +438,9 @@
       while (player.board.length < ROWS) player.board.unshift(Array(COLS).fill(null));
       const cleared = clearedRows.length;
       if (cleared) {
-        showLineClearHearts(player, clearedRows);
+        playSoundEffect("line");
+        // Primero hago brillar los bordes de las filas y, al terminar, aparecen los corazones.
+        showLineClearEffect(player, clearedRows);
         player.lines += cleared;
         player.score += [0, 100, 300, 500, 800][cleared] * player.level;
         player.level = Math.floor(player.lines / 10) + 1;
@@ -207,8 +449,24 @@
           const garbageRows = { 2: 1, 3: 2, 4: 4 }[cleared] || 0;
           if (garbageRows) addGarbage(players[1 - player.index], garbageRows);
         }
-      }
+      } else playSoundEffect("lock");
       spawnPiece(player);
+    }
+
+    function showLineClearEffect(player, clearedRows) {
+      const container = document.getElementById(`hearts${player.index + 1}`);
+      let completedFlashes = 0;
+      clearedRows.forEach(row => {
+        const flash = document.createElement("span");
+        flash.className = "line-clear-flash";
+        flash.style.top = `${row / ROWS * 100}%`;
+        flash.addEventListener("animationend", () => {
+          flash.remove();
+          completedFlashes++;
+          if (completedFlashes === clearedRows.length) showLineClearHearts(player, clearedRows);
+        }, { once: true });
+        container.append(flash);
+      });
     }
 
     function showLineClearHearts(player, clearedRows) {
@@ -271,6 +529,8 @@
       document.getElementById("overlay1").hidden = true;
       document.getElementById("overlay2").hidden = true;
       gameStatus.textContent = "";
+      if (soundEffectsToggle.checked) getAudioContext();
+      syncMusic();
       drawAll();
     }
 
@@ -278,6 +538,7 @@
       if (!gameRunning) return;
       paused = !paused;
       heldKeys.clear();
+      syncMusic();
       document.getElementById("pauseGame").textContent = paused ? "Continuar" : "Pausar";
       if (paused) {
         [1, 2].forEach(id => {
@@ -297,6 +558,10 @@
     document.getElementById("startGame").addEventListener("click", startGame);
     document.getElementById("restartGame").addEventListener("click", startGame);
     document.getElementById("pauseGame").addEventListener("click", togglePause);
+    musicTrackSelector.addEventListener("change", syncMusic);
+    soundEffectsToggle.addEventListener("change", () => {
+      if (soundEffectsToggle.checked && gameRunning && activeScreen === "tetris") getAudioContext();
+    });
 
     const keyActions = {
       KeyA: { player: 0, action: "left" }, KeyD: { player: 0, action: "right" },
@@ -315,11 +580,11 @@
       const player = players[mapping.player];
       if (player.gameOver) return;
       if (mapping.action === "rotate") {
-        if (!heldKeys.has(key)) rotate(player);
+        if (!heldKeys.has(key) && rotate(player)) playSoundEffect("rotate");
       } else if (mapping.action === "left" || mapping.action === "right") {
         if (!heldKeys.has(key)) {
           player.repeatTimer = 0;
-          move(player, mapping.action === "left" ? -1 : 1, 0);
+          if (move(player, mapping.action === "left" ? -1 : 1, 0)) playSoundEffect("move");
         }
       } else if (!heldKeys.has(key)) {
         player.repeatTimer = 0;
@@ -349,9 +614,10 @@
           if (heldKeys.has(downKey) && player.repeatTimer >= 65) {
             player.repeatTimer = 0;
             if (!move(player, 0, 1)) lockPiece(player);
+            else playSoundEffect("move");
           } else if ((heldKeys.has(leftKey) || heldKeys.has(rightKey)) && player.repeatTimer >= 125) {
             player.repeatTimer = 0;
-            move(player, heldKeys.has(leftKey) ? -1 : 1, 0);
+            if (move(player, heldKeys.has(leftKey) ? -1 : 1, 0)) playSoundEffect("move");
           }
         });
         drawAll();
@@ -400,7 +666,8 @@
         if (index === item.correctIndex) button.classList.add("correct");
         else if (index === selectedIndex) button.classList.add("incorrect");
       });
-      feedbackElement.textContent = `${isCorrect ? "¡Sí, lo recordaste!" : "Nuestro recuerdo favorito era: " + item.options[item.correctIndex] + "."}${item.note ? ` ${item.note}` : ""}`;
+      const feedback = isCorrect ? "" : `Nuestro recuerdo favorito era: ${item.options[item.correctIndex]}.`;
+      feedbackElement.textContent = [feedback, item.note].filter(Boolean).join(" ");
       document.getElementById("triviaScore").textContent = `Aciertos: ${triviaCorrect}`;
       nextQuestionButton.hidden = false;
     }
@@ -410,9 +677,9 @@
       document.getElementById("triviaResult").hidden = false;
       document.getElementById("progressBar").style.width = "100%";
       document.getElementById("resultTitle").textContent = `${triviaCorrect} de ${TRIVIA_QUESTIONS.length} recuerdos`;
-      const message = triviaCorrect === 10
+      const message = triviaCorrect === TRIVIA_QUESTIONS.length
         ? "¡Memoria de oro y un corazón enorme! Lo mejor de nuestra historia todavía está por escribirse."
-        : triviaCorrect >= 7
+        : triviaCorrect >= Math.ceil(TRIVIA_QUESTIONS.length * .7)
           ? "¡Qué bonito equipo hacemos! Hay recuerdos para toda la vida y muchos más por crear."
           : "Cada recuerdo es una excusa para volver a contarlo. Gracias por hacer que cada capítulo valga la pena.";
       document.getElementById("resultMessage").textContent = `${message} Te quiero en todas nuestras próximas aventuras.`;
@@ -434,3 +701,4 @@
 
     drawAll();
     renderQuestion();
+    startPhotoCascade();
