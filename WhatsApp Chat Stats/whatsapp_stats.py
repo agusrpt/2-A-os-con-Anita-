@@ -1905,14 +1905,23 @@ def _html_table(headers, rows, cls="") -> str:
 def build_html(stats, out_dir: Path, exported) -> str:
     authors = stats["orden_autores"]
     aut = stats["autores"]
-    meta = stats.get("meta", {})
     first = stats["primer_mensaje"]
-    last = stats["ultimo_mensaje"]
     y1, m1, d1 = first[:10].split("-")
-    y2, m2, d2 = last[:10].split("-")
-    t = stats["totales"]
     ta = stats["te_amo_variantes"]
     st = stats["stickers"]
+
+    def html_author(author):
+        return "Anu" if author == "anii 💞" else author
+
+    display_authors = [html_author(author) for author in authors]
+    if set(display_authors) == {"Agus", "Anu"}:
+        report_name = "Anu y Agus"
+        people_heading = "Agu Vs Anu"
+    else:
+        report_name = " y ".join(display_authors)
+        people_heading = " Vs ".join(display_authors)
+    homepage = Path(__file__).resolve().parent.parent / "index.html"
+    home_href = os.path.relpath(homepage, out_dir).replace(os.sep, "/")
 
     def chips(items):
         return '<div class="chips">' + "".join(
@@ -1957,21 +1966,11 @@ def build_html(stats, out_dir: Path, exported) -> str:
         )
         cards_html.append(f"""
         <article class="card person">
-          <div class="person-head"><h3>{_h(a)}</h3><span class="pct">{dec(d['porcentaje'])} %</span></div>
+          <div class="person-head"><h3>{_h(html_author(a))}</h3><span class="pct">{dec(d['porcentaje'])} %</span></div>
           <div class="bignum">{fmt(d['mensajes'])}<small> mensajes</small></div>
           <div class="kv-grid">{rows}</div>
         </article>""")
     cards_html = '<div class="persons">' + "".join(cards_html) + "</div>"
-
-    # ---------- curiosidades
-    curios = "".join(f"<li>{_md_inline(c)}</li>" for c in build_curiosities(stats))
-
-    # ---------- preguntas
-    preguntas = "".join(
-        f'<details class="qa"><summary><span>{i}.</span> {_md_inline(q)}</summary>'
-        f'<div class="answer">{_md_inline(a_)}</div></details>'
-        for i, (q, a_) in enumerate(build_questions(stats), 1)
-    )
 
     # ---------- stickers top
     sticker_cards = []
@@ -1991,7 +1990,7 @@ def build_html(stats, out_dir: Path, exported) -> str:
             b64 = base64.b64encode(p.read_bytes()).decode("ascii")
         except Exception:
             continue
-        who = " · ".join(f"{_h(k)} {fmt(v)}" for k, v in
+        who = " · ".join(f"{_h(html_author(k))} {fmt(v)}" for k, v in
                          sorted(item.get("por_autor", {}).items(), key=lambda kv: -kv[1]))
         sticker_cards.append(f"""
         <figure class="stk">
@@ -2007,50 +2006,12 @@ def build_html(stats, out_dir: Path, exported) -> str:
           <div class="stk-grid">{''.join(sticker_cards)}</div>
         </section>"""
 
-    # ---------- tabla comparativa
-    comp_rows = [
-        ("Mensajes", lambda a: f"<strong>{fmt(aut[a]['mensajes'])}</strong> ({dec(aut[a]['porcentaje'])} %)"),
-        ("Palabras", lambda a: fmt(aut[a]["palabras"])),
-        ("Caracteres", lambda a: fmt(aut[a]["caracteres"])),
-        ("Prom. palabras / mensaje", lambda a: dec(aut[a]["prom_palabras"], 2)),
-        ("Prom. caracteres / mensaje", lambda a: dec(aut[a]["prom_caracteres"], 1)),
-        ("Preguntas", lambda a: fmt(aut[a]["preguntas"])),
-        ("Exclamaciones", lambda a: fmt(aut[a]["exclamaciones"])),
-        ("Mensajes en mayúsculas", lambda a: fmt(aut[a]["mayusculas"])),
-        ("Mensajes solo de emojis", lambda a: fmt(aut[a]["solo_emoji"])),
-        ("Stickers", lambda a: fmt(aut[a]["stickers"])),
-        ("Fotos", lambda a: fmt(aut[a]["imagenes"])),
-        ("Videos", lambda a: fmt(aut[a]["videos"])),
-        ("Audios", lambda a: fmt(aut[a]["audios"])),
-        ("Documentos", lambda a: fmt(aut[a]["documentos"])),
-        ("Emojis", lambda a: fmt(aut[a]["emojis"])),
-        ("Mensajes con risa", lambda a: fmt(aut[a]["risas"])),
-        ("Editados", lambda a: fmt(aut[a]["editados"])),
-        ("Eliminados", lambda a: fmt(aut[a]["eliminados"])),
-        ("Multimedia omitida", lambda a: fmt(aut[a]["omitidos"])),
-    ]
-    comp_table = _html_table(["Métrica"] + authors,
-                             [[_h(label)] + [fn(a) for a in authors] for label, fn in comp_rows])
-
     # ---------- año
     year_rows = []
     for y, c in stats["por_anio"].items():
         ya = stats["por_anio_autor"].get(y, {})
         year_rows.append([_h(y), f"<strong>{fmt(c)}</strong>"] + [fmt(ya.get(a, 0)) for a in authors])
-    year_table = _html_table(["Año", "Total"] + authors, year_rows)
-
-    # ---------- frases
-    phrase_rows = []
-    for name, d in stats["frases"].items():
-        phrase_rows.append([_h(name), f"<strong>{fmt(d['total'])}</strong>"] +
-                           [fmt(d["por_autor"].get(a, 0)) for a in authors])
-    phrase_table = _html_table(["Frase", "Total"] + authors, phrase_rows)
-    teamo_note = ""
-    if stats.get("primer_te_amo"):
-        p = stats["primer_te_amo"]
-        yy, mm, dd = p["fecha"][:10].split("-")
-        teamo_note = (f'<p class="callout">Primer “te amo”: <strong>{_h(p["autor"])}</strong> · '
-                      f'{dd}/{mm}/{yy} {p["fecha"][11:16]} · <em>“{_h(p["texto"])}”</em></p>')
+    year_table = _html_table(["Año", "Total"] + display_authors, year_rows)
 
     # ---------- palabras
     word_cards = []
@@ -2059,7 +2020,7 @@ def build_html(stats, out_dir: Path, exported) -> str:
         rw = stats["top_palabras_autor"].get(a, [])[:8]
         word_cards.append(f"""
         <article class="card">
-          <h3>{_h(a)}</h3>
+          <h3>{_h(html_author(a))}</h3>
           <div class="taglist">{''.join(f'<span class="tag">{_h(w)} <b>{fmt(n)}</b></span>' for w, n in sw)}</div>
           <p class="muted">Contando muletillas: {', '.join(f"{_h(w)} ({fmt(n)})" for w, n in rw)}</p>
         </article>""")
@@ -2073,7 +2034,7 @@ def build_html(stats, out_dir: Path, exported) -> str:
             m = dict(em_aut.get(a, [])).get(e, 0)
             cells.append(fmt(m))
         emoji_rows.append(cells)
-    emoji_table = _html_table(["Emoji", "Total"] + authors, emoji_rows)
+    emoji_table = _html_table(["Emoji", "Total"] + display_authors, emoji_rows)
 
     # ---------- horas
     hours = {int(k): v for k, v in stats["por_hora"].items()}
@@ -2098,7 +2059,7 @@ def build_html(stats, out_dir: Path, exported) -> str:
     for a in authors:
         d = stats["tiempo_respuesta"].get(a, {})
         rt_rows.append([
-            _h(a), fmt(d.get("respuestas", 0)),
+            _h(html_author(a)), fmt(d.get("respuestas", 0)),
             human_duration(d.get("mediana_s", 0)),
             human_duration(d.get("promedio_s", 0)),
             dec(d.get("pct_30s", 0)) + " %",
@@ -2107,109 +2068,45 @@ def build_html(stats, out_dir: Path, exported) -> str:
         ])
     rt_table = _html_table(["", "Respuestas", "Mediana", "Promedio", "< 30 s", "< 1 min", "< 5 min"], rt_rows)
 
-    # ---------- silencios / sesiones / rachas
-    def fmt_iso(s):
-        return s[:16].replace("T", " ")
-
-    silence_rows = [[dec(g["horas"]) + " h", fmt_iso(g["desde"]), fmt_iso(g["hasta"]),
-                     _h(g["autor_antes"]) + " → " + _h(g["autor_despues"])]
-                    for g in stats["top_silencios"]]
-    silence_table = _html_table(["Horas", "Desde", "Hasta", "Quién habló"], silence_rows)
+    # ---------- rachas
     racha_rows = [[fmt(n), f"{a} → {b}"] for n, a, b in stats["top_rachas"]]
     racha_table = _html_table(["Días seguidos", "Rango"], racha_rows)
 
-    sm = stats["sesion_max"]
-    session_callout = (
-        f'<p class="callout">Sesión más larga: <strong>{human_duration(sm["minutos"] * 60)}</strong> '
-        f'({fmt(sm["minutos"])} min) · {fmt(sm["mensajes"])} mensajes · '
-        f'{fmt_iso(sm["inicio"])} → {fmt_iso(sm["fin"])}</p>')
-
-    # ---------- largos
-    long_html = []
-    for m in stats["mensajes_mas_largos"]:
-        yy, mm, dd = m["fecha"][:10].split("-")
-        long_html.append(
-            f'<article class="card"><div class="kv"><span>{dd}/{mm}/{yy}</span>'
-            f'<b>{_h(m["autor"])} · {fmt(m["caracteres"])} car.</b></div>'
-            f'<blockquote>{_h(m["texto"][:400])}</blockquote></article>')
-    long_html = '<div class="longs">' + "".join(long_html) + "</div>" if long_html else ""
-
-    # ---------- extras en desplegables
-    def mini_list(items, fmt_item):
-        return "<ul class='plain'>" + "".join(f"<li>{fmt_item(x)}</li>" for x in items) + "</ul>"
-
-    extras = []
-    extras.append(f"""
-      <details class="fold"><summary>Top días, meses y horas por persona</summary>
-        <h4>Top 10 días</h4>
-        {_html_table(['Día', 'Mensajes'], [[f'{d[8:10]}/{d[5:7]}/{d[:4]}', fmt(c)] for d, c in stats['top_dias']])}
-        <h4>Top 5 meses</h4>
-        {_html_table(['Mes', 'Mensajes'], [[k, fmt(v)] for k, v in sorted(stats['por_mes'].items(), key=lambda kv: -kv[1])[:5]])}
-        <h4>Top días por persona</h4>
-        {_html_table(['Persona', 'Días'], [[_h(a), ' · '.join(f"{d[8:10]}/{d[5:7]}/{d[:4]} ({fmt(c)})" for d, c in stats['top_dias_autor'].get(a, []))] for a in authors])}
-        <h4>Horas pico por persona</h4>
-        {_html_table(['Persona', 'Horas'], [[_h(a), ' · '.join(f"{int(hh):02d}:00 ({fmt(c)})" for hh, c in stats['top_horas_autor'].get(a, []))] for a in authors])}
-        <h4>Primero y último del día</h4>
-        {_html_table(['Rol'] + authors, [['Abre el día'] + [fmt(stats['primer_mensaje_del_dia'].get(a, 0)) for a in authors], ['Cierra el día'] + [fmt(stats['ultimo_mensaje_del_dia'].get(a, 0)) for a in authors]])}
-      </details>""")
-    extras.append(f"""
-      <details class="fold"><summary>Bigramas, mensajes repetidos y monólogos</summary>
-        <h4>Bigramas más usados (sin muletillas)</h4>
-        {mini_list(stats['top_bigramas'], lambda x: f"“{_h(x[0])}” — {fmt(x[1])}")}
-        <h4>Mensajes exactos más repetidos</h4>
-        {mini_list(stats['mensajes_repetidos'], lambda x: f"“{_h(x[0])}” ×{fmt(x[1])}")}
-        <h4>Monólogos más largos</h4>
-        {_html_table(['Persona', 'Seguidos (total)', 'Seguidos (solo texto)'], [[_h(a), fmt(stats['monologo_max'].get(a, {}).get('mensajes', 0)), fmt(stats['monologo_texto_max'].get(a, {}).get('mensajes', 0))] for a in authors])}
-      </details>""")
-    if stats.get("sistema"):
-        extras.append(f"""
-      <details class="fold"><summary>Mensajes de sistema detectados</summary>
-        {mini_list(stats['sistema'], lambda x: f"×{fmt(x[1])}: {_h(x[0])}")}
-      </details>""")
-    extras_html = "".join(extras)
-
-    # ---------- top sticker / autor texto
-    top_sticker_line = ""
-    if st.get("top"):
-        s0 = st["top"][0]
-        top_sticker_line = (f'<p class="lead">Sticker más usado: <code>{_h(s0["archivo"])}</code> '
-                            f'({fmt(s0["veces"])} veces). Stickers distintos: {fmt(st["distintos"])}.</p>')
-
     css = """
-:root{--bg:#0b141a;--panel:#111f28;--panel2:#162a35;--line:#213b48;--text:#e9f1f5;--muted:#93aab6;--accent:#25d366;--accent2:#5ee6a8;--pink:#ff7eb6;--radius:16px}
+:root{--bg:#fff;--panel:#fff;--panel2:#f8f3f4;--line:#eadde0;--text:#70263b;--muted:#765661;--accent:#d94f73;--accent2:#a43955;--pink:#e993a9;--radius:2px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#12352a 0%,transparent 55%),radial-gradient(900px 500px at 0% 10%,#15273f 0%,transparent 50%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{margin:0;background:radial-gradient(800px 360px at 90% 0,#f8f3f4 0,transparent 65%),var(--bg);color:var(--text);font:15px/1.55 Arial,sans-serif}
 a{color:var(--accent2)}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 70px}
-.hero{padding:34px 28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,rgba(37,211,102,.15),rgba(17,31,40,.9) 45%,rgba(255,126,182,.08));box-shadow:0 20px 60px rgba(0,0,0,.35);margin-bottom:26px}
+.hero{padding:34px 28px;border:1px solid var(--line);border-radius:2px;background:linear-gradient(135deg,#f8f3f4,#fff 58%,#fffaf8);box-shadow:none;margin-bottom:26px}
 .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--accent2);font-weight:700}
 .hero h1{margin:8px 0 6px;font-size:clamp(28px,4vw,46px);line-height:1.08}
 .hero .sub{margin:0;color:var(--muted)}
 .hero .sub code{color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:128px;display:flex;flex-direction:column;gap:2px}
-.chip b{font-size:19px;color:#fff}
+.chip{background:#fff;border:1px solid var(--line);border-radius:2px;padding:10px 14px;min-width:128px;display:flex;flex-direction:column;gap:2px}
+.chip b{font-size:19px;color:var(--accent2)}
 .chip span{font-size:12px;color:var(--muted)}
 h2{font-size:24px;margin:38px 0 12px;display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:6px;height:24px;border-radius:6px;background:linear-gradient(var(--accent),var(--pink))}
+h2::before{content:none}
 h3{font-size:17px;margin:0 0 10px}
 h4{font-size:14px;color:var(--muted);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.08em}
 .lead{color:var(--muted);margin:0 0 14px}
 .persons{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:2px;padding:18px}
 .person-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .pct{color:var(--accent2);font-weight:700}
-.bignum{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:2px 0 14px;color:#fff}
+.bignum{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:2px 0 14px;color:var(--text)}
 .bignum small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
 .kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
-.kv{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed rgba(255,255,255,.07);padding:4px 0;font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed rgba(112,38,59,.14);padding:4px 0;font-size:13px}
 .kv span{color:var(--muted)}
-.tw{overflow:auto;border:1px solid var(--line);border-radius:14px;margin:10px 0 18px;background:rgba(10,20,26,.5)}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:2px;margin:10px 0 18px;background:#fff}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;vertical-align:top}
-th{position:sticky;top:0;background:#142731;color:var(--accent2);font-size:12px;letter-spacing:.05em;text-transform:uppercase;z-index:1}
-tbody tr:hover{background:rgba(37,211,102,.05)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#f8f3f4;color:var(--accent2);font-size:12px;letter-spacing:.05em;text-transform:uppercase;z-index:1}
+tbody tr:hover{background:#fdf3f5}
 tbody tr:last-child td{border-bottom:0}
 ol.curios{list-style:none;counter-reset:c;padding:0;margin:0;display:grid;gap:10px}
 ol.curios li{counter-increment:c;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 54px;position:relative}
@@ -2221,22 +2118,25 @@ ol.curios li::before{content:counter(c);position:absolute;left:14px;top:13px;wid
 .qa[open] summary::after{content:"－"}
 .qa summary span{color:var(--accent2);font-variant-numeric:tabular-nums}
 .answer{padding:0 16px 16px 42px;color:#cfe0e8}
-.btn{cursor:pointer;background:rgba(37,211,102,.12);color:var(--accent2);border:1px solid rgba(37,211,102,.35);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px}
+.btn{cursor:pointer;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:2px;padding:8px 12px;font:inherit;font-size:13px}
+.report-nav{display:flex;justify-content:flex-end;margin-bottom:16px}
+.home-button{display:grid;width:42px;height:40px;padding:0;place-items:center;border:1px solid var(--text);border-radius:0;color:var(--text);background:#fff;font-size:1.3rem;text-decoration:none}
+.home-button:hover{background:#f8f3f4}
 .stk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
-.stk{margin:0;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
-.stk-img{height:150px;display:grid;place-items:center;background:rgba(0,0,0,.18);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.stk{margin:0;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:2px;padding:14px;text-align:center}
+.stk-img{height:150px;display:grid;place-items:center;background:#f8f3f4;border-radius:2px;margin-bottom:10px;overflow:hidden}
 .stk-img img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
 .stk figcaption{display:flex;flex-direction:column;gap:4px;font-size:13px}
 .stk figcaption span{color:var(--muted);font-size:12px}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;word-break:break-word}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:#f8f3f4;padding:1px 5px;border-radius:2px;word-break:break-word}
 .callout{background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.25);border-radius:12px;padding:12px 14px;margin:10px 0 16px}
 .muted{color:var(--muted);font-size:12.5px;margin:10px 0 0}
 .taglist{display:flex;flex-wrap:wrap;gap:8px}
-.tag{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.22);border-radius:999px;padding:5px 10px;font-size:13px}
+.tag{background:#fdf6f7;border:1px solid var(--line);border-radius:2px;padding:5px 10px;font-size:13px}
 .tag b{color:var(--accent2)}
 .longs{display:grid;gap:12px}
 blockquote{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--pink);background:rgba(0,0,0,.18);border-radius:0 10px 10px 0;white-space:pre-wrap;font-size:13px;color:#cfe0e8}
-.bar{height:10px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden;min-width:120px;margin-top:5px}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;min-width:120px;margin-top:5px}
 .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
 .fold{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
 .fold>summary{cursor:pointer;padding:14px 0;font-weight:600}
@@ -2247,53 +2147,31 @@ ul.plain li{margin:3px 0}
 @media(max-width:640px){.hero{padding:22px 18px}.kv-grid{grid-template-columns:1fr}.wrap{padding:16px 12px 50px}}
 @media print{body{background:#fff;color:#111}.hero,.card,.qa,.fold,ol.curios li{background:#fff;border-color:#ccc;box-shadow:none}.qa{break-inside:avoid}}
 """
-    js = """
-<script>
-function toggleAllQA(open){
-  document.querySelectorAll('details.qa').forEach(function(d){ d.open = open; });
-}
-</script>"""
-
     html = f"""<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{_h(APP_NAME)} · {_h(meta.get('titulo') or meta.get('archivo', 'Chat'))}</title>
+<title>Estadísticas · {_h(report_name)}</title>
 <style>{css}</style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="report-nav" aria-label="Navegación">
+    <a class="home-button" href="{_h(home_href)}" aria-label="Volver al inicio" title="Volver al inicio"><span aria-hidden="true">←</span></a>
+  </nav>
   <header class="hero">
-    <div class="kicker">{_h(APP_NAME)} · v{VERSION}</div>
-    <h1>Informe del chat</h1>
-    <p class="sub">Archivo: <code>{_h(meta.get('archivo', ''))}</code> · Período: {d1}/{m1}/{y1} {first[11:16]} → {d2}/{m2}/{y2} {last[11:16]}</p>
+    <div class="kicker">{_h(report_name)}</div>
+    <p class="sub">Período: {d1}/{m1}/{y1} {first[11:16]} → Actual</p>
     {chips(hero_chips)}
   </header>
 
   <section>
-    <h2>Resumen por persona</h2>
+    <h2>{_h(people_heading)}</h2>
     {cards_html}
   </section>
 
-  <section>
-    <h2>Datos curiosos</h2>
-    <ol class="curios">{curios}</ol>
-  </section>
-
-  <section>
-    <h2>Preguntas para jugar</h2>
-    <p class="lead">Pensá tu respuesta antes de abrir cada una. <button class="btn" type="button" onclick="toggleAllQA(true)">Mostrar todas</button> <button class="btn" type="button" onclick="toggleAllQA(false)">Ocultar todas</button></p>
-    {preguntas}
-  </section>
-
   {stickers_section}
-
-  <section>
-    <h2>Tabla comparativa</h2>
-    {comp_table}
-    <p class="lead">Totales: {fmt(stats['mensajes_totales'])} mensajes · {fmt(stats['palabras_totales'])} palabras ({fmt(stats['palabras_unicas'])} distintas) · {fmt(t['stickers'])} stickers · {fmt(t['imagenes'])} fotos · {fmt(t['videos'])} videos · {fmt(t['audios'])} audios · {fmt(t['documentos'])} documentos · {fmt(t['omitidos'])} multimedia omitida · {fmt(t['eliminados'])} eliminados · {fmt(t['editados'])} editados.</p>
-  </section>
 
   <section>
     <h2>Actividad por año</h2>
@@ -2302,14 +2180,8 @@ function toggleAllQA(open){
   </section>
 
   <section>
-    <h2>Frases y cariño</h2>
-    {teamo_note}
-    {phrase_table}
-  </section>
-
-  <section>
     <h2>Palabras más usadas</h2>
-    <p class="lead">Global sin muletillas: {' · '.join(f"{_h(w)} ({fmt(n)})" for w, n in stats['top_palabras_global'])}</p>
+    <p class="lead">Todo: {' · '.join(f"{_h(w)} ({fmt(n)})" for w, n in stats['top_palabras_global'])}</p>
     {word_cards}
   </section>
 
@@ -2327,29 +2199,10 @@ function toggleAllQA(open){
     </div>
     <h3 style="margin-top:22px">Tiempo de respuesta (cuando contesta el otro)</h3>
     {rt_table}
-    <h3>Sesiones y silencios</h3>
-    {session_callout}
-    <p class="lead">Sesiones (corte de {dec(meta.get('session_gap_min', 60), 0)} min): {fmt(stats['sesiones'])} · duración promedio {dec(stats['sesion_prom_min'])} min.</p>
-    {silence_table}
     <h3>Rachas más largas</h3>
     {racha_table}
   </section>
-
-  <section>
-    <h2>Mensajes más largos</h2>
-    {long_html or '<p class="lead">No hay mensajes de texto.</p>'}
-  </section>
-
-  <section>
-    <h2>Más detalles</h2>
-    {extras_html}
-  </section>
-
-  <footer class="footer">
-    Generado con {_h(APP_NAME)} v{VERSION} · {datetime.now().strftime('%d/%m/%Y %H:%M')} · Metodología: se excluyen mensajes de sistema; palabras normalizadas (minúsculas, sin tildes, conservando ñ); stickers agrupados por contenido (MD5) cuando los archivos están disponibles, si no por nombre; “te amo” incluye variantes como “te amooo”, “t amo” y “teamo”. El export de WhatsApp no incluye registro de llamadas.
-  </footer>
 </div>
-{js}
 </body>
 </html>"""
     return html

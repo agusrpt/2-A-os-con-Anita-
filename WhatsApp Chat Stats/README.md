@@ -1,6 +1,6 @@
 # WhatsApp Chat Stats
 
-App de escritorio/terminal que analiza **cualquier export de chat de WhatsApp** (`.txt` o `.zip`, en español o inglés, Android o iPhone) y genera un informe visual completo: mensajes por persona, palabras, emojis, stickers más usados, frases, horarios, rachas, sesiones, tiempos de respuesta, mensajes récord, datos curiosos y 10 preguntas para jugar.
+App de escritorio/terminal que analiza **cualquier export de chat de WhatsApp** (`.txt` o `.zip`, en español o inglés, Android o iPhone) y genera un informe visual con mensajes por persona, palabras, emojis, stickers, actividad, horarios y rachas.
 
 Funciona 100 % en local, sin cuentas ni internet. Solo necesita **Python 3** (sin librerías externas). Opcionalmente usa `ffmpeg` o ImageMagick para convertir los stickers top a PNG.
 
@@ -50,7 +50,7 @@ Por defecto crea la carpeta `Analisis - <nombre del chat>` junto al archivo de e
 
 | Archivo | Contenido |
 |---|---|
-| **`informe.html`** | Informe visual autocontenido (se abre en cualquier navegador). Incluye tarjetas, gráficos de barras por hora, galería de stickers top, curiosidades y preguntas con respuesta desplegable. |
+| **`informe.html`** | Informe visual autocontenido (se abre en cualquier navegador), con tarjetas, tablas de actividad, palabras y emojis, rachas y una galería opcional de stickers. |
 | `informe.md` | El mismo informe en Markdown (ideal para leer o compartir en texto). |
 | `reporte.md` | Tablas extendidas: año, mes, hora, día de semana, top días/horas por persona, bigramas, palabras, etc. |
 | `stats.json` | Todos los datos numéricos en JSON, listo para reutilizar. |
@@ -65,7 +65,7 @@ Por defecto crea la carpeta `Analisis - <nombre del chat>` junto al archivo de e
 - **Frases:** "te amo" y variantes (`te amooo`, `t amo`, `teamo`), "te quiero", "amor", "perdón", "muak", "dale", risas, "hola", "buenas noches", etc., con desglose por persona y primer "te amo".
 - **Stickers:** cantidad enviada, distintos (agrupados por contenido mediante hash MD5 si están los archivos), top general y top por persona. WhatsApp reutiliza el nombre de archivo de cada sticker, por eso contar repeticiones del nombre en el `.txt` ya es una medida fiable; el hash confirma que no haya archivos distintos con el mismo nombre.
 - **Mensajes notables:** más largos, repetidos, primer y último mensaje, mensajes de sistema detectados.
-- **Extras:** datos curiosos generados dinámicamente y 10 preguntas para jugar (con respuestas ocultas en el HTML).
+- **Informe Markdown:** conserva los datos curiosos y las preguntas para jugar con sus respuestas.
 
 ---
 
