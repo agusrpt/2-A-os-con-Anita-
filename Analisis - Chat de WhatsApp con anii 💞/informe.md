@@ -2,7 +2,7 @@
 
 - **Archivo:** `Chat de WhatsApp con anii 💞.txt`
 - **Mensajes analizados:** **401.689**
-- **Período:** 21/10/2024 22:46 → 15/12/2026 13:22 (786 días)
+- **Período:** 21/10/2024 22:46 → Actual (786 días)
 - **Días con actividad:** 786 de 786
 - **Mensajes por día activo (promedio):** 511
 
