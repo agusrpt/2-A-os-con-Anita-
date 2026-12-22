@@ -36,6 +36,9 @@
           <button class="mode-card" id="openTrivia" type="button">
             <strong>Regalitos</strong> <span class="black-heart" aria-hidden="true">♥</span>
           </button>
+          <button class="mode-card" id="openStatistics" type="button">
+            <strong>Estadísticas</strong> <span class="black-heart" aria-hidden="true">♥</span>
+          </button>
         </div>
       </div>
     </section>
@@ -137,6 +140,16 @@
           <button id="replayTrivia" class="button button-primary" type="button">Jugar otra vez</button>
         </div>
       </div>
+    </section>
+
+    <section id="statisticsScreen" class="screen" hidden aria-labelledby="statisticsTitle">
+      <h2 id="statisticsTitle" class="visually-hidden">Estadísticas de Anu y Agus</h2>
+      <iframe
+        class="statistics-frame"
+        src="estadisticas.html"
+        title="Estadísticas de la conversación de Anu y Agus"
+        loading="lazy"
+      ></iframe>
     </section>
   </main>
 

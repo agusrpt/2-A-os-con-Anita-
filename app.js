@@ -90,6 +90,7 @@
     const homeScreen = document.getElementById("homeScreen");
     const tetrisScreen = document.getElementById("tetrisScreen");
     const triviaScreen = document.getElementById("triviaScreen");
+    const statisticsScreen = document.getElementById("statisticsScreen");
     const themeToggle = document.getElementById("themeToggle");
     const gameStatus = document.getElementById("gameStatus");
     const musicTrackSelector = document.getElementById("musicTrack");
@@ -140,6 +141,7 @@
       homeScreen.hidden = name !== "home";
       tetrisScreen.hidden = name !== "tetris";
       triviaScreen.hidden = name !== "trivia";
+      statisticsScreen.hidden = name !== "statistics";
       themeToggle.hidden = name !== "tetris";
       if (name === "tetris" && document.body.dataset.theme !== "retro") setTheme(true);
       else if (name !== "tetris" && document.body.dataset.theme === "retro") setTheme(false);
@@ -159,6 +161,7 @@
       resetTrivia();
       showScreen("trivia");
     });
+    document.getElementById("openStatistics").addEventListener("click", () => showScreen("statistics"));
 
     // Reproduce música y efectos de sonido.
     function getAudioContext() {

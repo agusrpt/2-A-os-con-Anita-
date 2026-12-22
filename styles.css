@@ -120,7 +120,8 @@
     main { position: relative; z-index: 1; width: min(1000px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 48px; pointer-events: none; }
     #homeScreen, .home-content { pointer-events: none; }
     .home-content h1, .home-content .home-subtitle, .home-content .mode-card { pointer-events: auto; }
-    #tetrisScreen, #triviaScreen { pointer-events: auto; }
+    #tetrisScreen, #triviaScreen, #statisticsScreen { pointer-events: auto; }
+    .statistics-frame { display: block; width: 100%; height: calc(100vh - 110px); min-height: 580px; border: 1px solid var(--border-color); background: var(--page-bg); }
     /* Apariencia compartida de los botones. */
     .menu-button, .theme-toggle, .button, .mode-card, .answer {
       border: 1px solid var(--border-color);
@@ -141,7 +142,7 @@
     .home-content h1 { margin-bottom: 10px; font-size: clamp(1.8rem, 5vw, 3.2rem); }
     .home-subtitle { margin: 0 0 30px; font-size: clamp(.95rem, 2.4vw, 1.2rem); }
     .home-subtitle span { color: var(--accent-color); }
-    .mode-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .mode-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .mode-card { min-height: 96px; font-size: 1rem; }
     .mode-card strong { font-weight: 600; }
     .black-heart { margin-left: .2em; color: #000; }
@@ -341,6 +342,7 @@
       main { padding-top: 8px; }
       .home-card { padding: 34px 0; }
       .mode-list, .boards { grid-template-columns: 1fr; }
+      .statistics-frame { height: 78vh; min-height: 480px; }
       .player-panel + .player-panel { border-top: 1px solid var(--border-color); border-left: 0; }
       .player-panel { width: min(100%, 365px); margin: auto; }
       .game-actions { width: 100%; }

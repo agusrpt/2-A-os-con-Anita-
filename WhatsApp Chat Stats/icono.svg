@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b141a"/>
+      <stop offset="0.55" stop-color="#123b2b"/>
+      <stop offset="1" stop-color="#1f5c43"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ee6a8"/>
+      <stop offset="1" stop-color="#25d366"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9ac6"/>
+      <stop offset="1" stop-color="#ff5fa2"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#bg)"/>
+  <path d="M48 108c0-31 31-56 70-56s70 25 70 56-31 56-70 56c-9 0-18-1-26-3l-35 19 8-31c-11-10-17-24-17-41z" fill="url(#bubble)"/>
+  <path d="M46 128l-18 42 45-22c-12-5-22-12-27-20z" fill="#25d366"/>
+  <rect x="88" y="92" width="12" height="26" rx="5" fill="#073b22"/>
+  <rect x="108" y="80" width="12" height="38" rx="5" fill="#073b22"/>
+  <rect x="128" y="100" width="12" height="18" rx="5" fill="#073b22"/>
+  <rect x="148" y="86" width="12" height="32" rx="5" fill="#073b22"/>
+  <circle cx="188" cy="176" r="36" fill="url(#pink)"/>
+  <path d="M188 194s-19-11-19-23a10.5 10.5 0 0 1 19-6 10.5 10.5 0 0 1 19 6c0 12-19 23-19 23z" fill="#fff"/>
+</svg>
