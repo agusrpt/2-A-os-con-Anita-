@@ -1,0 +1,2145 @@
+{
+  "meta": {
+    "app": "WhatsApp Chat Stats",
+    "version": "1.0.0",
+    "archivo": "Chat de WhatsApp con anii 💞.txt",
+    "origen": "/home/agus/Descargas/chat con ani y scripts/Chat de WhatsApp con anii 💞.txt",
+    "titulo": "Chat de WhatsApp con anii 💞",
+    "date_order": "dmy",
+    "session_gap_min": 60,
+    "generado": "2026-12-21T22:55:25"
+  },
+  "mensajes_totales": 401689,
+  "lineas_sistema": 11,
+  "lineas_no_reconocidas": 2,
+  "primer_mensaje": "2024-10-21T22:46:00",
+  "ultimo_mensaje": "2026-12-15T13:22:00",
+  "dias_calendario": 786,
+  "primer_mensaje_texto": {
+    "fecha": "2024-10-21T22:46:00",
+    "autor": "anii 💞",
+    "texto": "."
+  },
+  "ultimo_mensaje_texto": {
+    "fecha": "2026-12-15T13:22:00",
+    "autor": "Agus",
+    "texto": "mua"
+  },
+  "autores": {
+    "Agus": {
+      "mensajes": 207015,
+      "porcentaje": 51.54,
+      "palabras": 794468,
+      "caracteres": 3923617,
+      "prom_palabras": 3.84,
+      "prom_caracteres": 19.0,
+      "preguntas": 16622,
+      "exclamaciones": 283,
+      "mayusculas": 13463,
+      "solo_emoji": 392,
+      "stickers": 14033,
+      "imagenes": 1565,
+      "videos": 59,
+      "audios": 306,
+      "documentos": 17,
+      "omitidos": 102,
+      "eliminados": 109,
+      "editados": 1241,
+      "emojis": 7006,
+      "risas": 9808
+    },
+    "anii 💞": {
+      "mensajes": 194674,
+      "porcentaje": 48.46,
+      "palabras": 686475,
+      "caracteres": 3331250,
+      "prom_palabras": 3.53,
+      "prom_caracteres": 17.1,
+      "preguntas": 14502,
+      "exclamaciones": 229,
+      "mayusculas": 7729,
+      "solo_emoji": 1767,
+      "stickers": 8562,
+      "imagenes": 181,
+      "videos": 38,
+      "audios": 1115,
+      "documentos": 27,
+      "omitidos": 2232,
+      "eliminados": 67,
+      "editados": 287,
+      "emojis": 13938,
+      "risas": 10423
+    }
+  },
+  "orden_autores": [
+    "Agus",
+    "anii 💞"
+  ],
+  "dias_activos": 786,
+  "prom_mensajes_por_dia_activo": 511.1,
+  "top_dias": [
+    [
+      "2025-12-18",
+      1890
+    ],
+    [
+      "2025-10-17",
+      1831
+    ],
+    [
+      "2026-05-11",
+      1726
+    ],
+    [
+      "2025-10-21",
+      1687
+    ],
+    [
+      "2025-10-09",
+      1588
+    ],
+    [
+      "2025-10-31",
+      1546
+    ],
+    [
+      "2025-09-18",
+      1542
+    ],
+    [
+      "2026-05-12",
+      1529
+    ],
+    [
+      "2024-11-04",
+      1460
+    ],
+    [
+      "2025-12-02",
+      1459
+    ]
+  ],
+  "por_mes": {
+    "2024-10": 4226,
+    "2024-11": 14979,
+    "2024-12": 13716,
+    "2025-01": 12043,
+    "2025-02": 10602,
+    "2025-03": 16669,
+    "2025-04": 16594,
+    "2025-05": 15454,
+    "2025-06": 16362,
+    "2025-07": 14049,
+    "2025-08": 15541,
+    "2025-09": 19936,
+    "2025-10": 27388,
+    "2025-11": 21803,
+    "2025-12": 22415,
+    "2026-01": 15690,
+    "2026-02": 13274,
+    "2026-03": 13195,
+    "2026-04": 13838,
+    "2026-05": 19261,
+    "2026-06": 14351,
+    "2026-07": 15172,
+    "2026-08": 12515,
+    "2026-09": 15033,
+    "2026-10": 10217,
+    "2026-11": 11366,
+    "2026-12": 6000
+  },
+  "por_anio": {
+    "2024": 32921,
+    "2025": 208856,
+    "2026": 159912
+  },
+  "por_anio_autor": {
+    "2024": {
+      "anii 💞": 15477,
+      "Agus": 17444
+    },
+    "2025": {
+      "anii 💞": 99285,
+      "Agus": 109571
+    },
+    "2026": {
+      "anii 💞": 79912,
+      "Agus": 80000
+    }
+  },
+  "por_hora": {
+    "0": 37715,
+    "1": 28959,
+    "2": 21680,
+    "3": 12720,
+    "4": 5577,
+    "5": 5385,
+    "6": 3575,
+    "7": 1669,
+    "8": 3858,
+    "9": 4494,
+    "10": 6736,
+    "11": 8799,
+    "12": 13838,
+    "13": 16506,
+    "14": 19084,
+    "15": 19164,
+    "16": 17633,
+    "17": 17577,
+    "18": 18754,
+    "19": 20628,
+    "20": 20767,
+    "21": 19961,
+    "22": 34664,
+    "23": 41946
+  },
+  "por_dia_semana": {
+    "0": 60882,
+    "1": 68413,
+    "2": 63218,
+    "3": 63458,
+    "4": 60733,
+    "5": 42344,
+    "6": 42641
+  },
+  "top_dias_autor": {
+    "Agus": [
+      [
+        "2025-12-18",
+        913
+      ],
+      [
+        "2025-10-17",
+        892
+      ],
+      [
+        "2025-10-21",
+        868
+      ],
+      [
+        "2026-05-11",
+        867
+      ],
+      [
+        "2025-10-31",
+        856
+      ]
+    ],
+    "anii 💞": [
+      [
+        "2025-12-18",
+        977
+      ],
+      [
+        "2025-10-17",
+        939
+      ],
+      [
+        "2026-05-11",
+        859
+      ],
+      [
+        "2026-05-12",
+        830
+      ],
+      [
+        "2025-10-21",
+        819
+      ]
+    ]
+  },
+  "top_horas_autor": {
+    "Agus": [
+      [
+        23,
+        21044
+      ],
+      [
+        0,
+        18974
+      ],
+      [
+        22,
+        17951
+      ],
+      [
+        1,
+        14838
+      ],
+      [
+        2,
+        11359
+      ]
+    ],
+    "anii 💞": [
+      [
+        23,
+        20902
+      ],
+      [
+        0,
+        18741
+      ],
+      [
+        22,
+        16713
+      ],
+      [
+        1,
+        14121
+      ],
+      [
+        2,
+        10321
+      ]
+    ]
+  },
+  "racha_max_dias": 786,
+  "racha_max_rango": [
+    "2024-10-21",
+    "2026-12-15"
+  ],
+  "racha_actual": 786,
+  "top_rachas": [
+    [
+      786,
+      "2024-10-21",
+      "2026-12-15"
+    ]
+  ],
+  "top_silencios": [
+    {
+      "horas": 30.2,
+      "desde": "2026-09-05T12:17:00",
+      "hasta": "2026-09-06T18:28:00",
+      "autor_antes": "anii 💞",
+      "autor_despues": "anii 💞"
+    },
+    {
+      "horas": 28.9,
+      "desde": "2026-07-04T17:23:00",
+      "hasta": "2026-07-05T22:20:00",
+      "autor_antes": "anii 💞",
+      "autor_despues": "anii 💞"
+    },
+    {
+      "horas": 26.6,
+      "desde": "2026-10-23T18:47:00",
+      "hasta": "2026-10-24T21:21:00",
+      "autor_antes": "anii 💞",
+      "autor_despues": "Agus"
+    },
+    {
+      "horas": 26.5,
+      "desde": "2026-06-06T16:44:00",
+      "hasta": "2026-06-07T19:15:00",
+      "autor_antes": "anii 💞",
+      "autor_despues": "Agus"
+    },
+    {
+      "horas": 26.5,
+      "desde": "2026-09-25T19:39:00",
+      "hasta": "2026-09-26T22:09:00",
+      "autor_antes": "anii 💞",
+      "autor_despues": "Agus"
+    }
+  ],
+  "sesiones": 3680,
+  "sesion_prom_min": 92.3,
+  "sesion_max": {
+    "minutos": 818,
+    "inicio": "2026-05-14T11:13:00",
+    "fin": "2026-05-15T00:51:00",
+    "mensajes": 922
+  },
+  "sesion_max_mensajes": 1417,
+  "tiempo_respuesta": {
+    "Agus": {
+      "respuestas": 60840,
+      "mediana_s": 0.0,
+      "promedio_s": 388.0,
+      "pct_30s": 72.6,
+      "pct_1min": 72.6,
+      "pct_5min": 88.9
+    },
+    "anii 💞": {
+      "respuestas": 60744,
+      "mediana_s": 0.0,
+      "promedio_s": 319.2,
+      "pct_30s": 75.4,
+      "pct_1min": 75.4,
+      "pct_5min": 90.7
+    }
+  },
+  "inicia_conversacion": {
+    "Agus": 372,
+    "anii 💞": 392
+  },
+  "primer_mensaje_del_dia": {
+    "anii 💞": 360,
+    "Agus": 426
+  },
+  "ultimo_mensaje_del_dia": {
+    "anii 💞": 456,
+    "Agus": 330
+  },
+  "pct_nocturno_22_5": 45.6,
+  "palabras_totales": 1480943,
+  "palabras_unicas": 48580,
+  "top_palabras_raw": [
+    [
+      "q",
+      53637
+    ],
+    [
+      "me",
+      50233
+    ],
+    [
+      "no",
+      45189
+    ],
+    [
+      "a",
+      40439
+    ],
+    [
+      "si",
+      32008
+    ],
+    [
+      "te",
+      30046
+    ],
+    [
+      "de",
+      24775
+    ],
+    [
+      "la",
+      23471
+    ],
+    [
+      "y",
+      22032
+    ],
+    [
+      "el",
+      17615
+    ],
+    [
+      "es",
+      17065
+    ],
+    [
+      "lo",
+      16526
+    ],
+    [
+      "en",
+      15842
+    ],
+    [
+      "un",
+      14986
+    ],
+    [
+      "amor",
+      14325
+    ],
+    [
+      "mi",
+      14079
+    ],
+    [
+      "pero",
+      13810
+    ],
+    [
+      "yo",
+      12837
+    ],
+    [
+      "que",
+      11709
+    ],
+    [
+      "se",
+      11351
+    ],
+    [
+      "con",
+      10867
+    ],
+    [
+      "ah",
+      10484
+    ],
+    [
+      "voy",
+      10328
+    ],
+    [
+      "igual",
+      9242
+    ],
+    [
+      "eso",
+      9072
+    ],
+    [
+      "re",
+      8746
+    ],
+    [
+      "vos",
+      8460
+    ],
+    [
+      "ya",
+      8364
+    ],
+    [
+      "como",
+      7810
+    ],
+    [
+      "mas",
+      7678
+    ]
+  ],
+  "top_palabras_sin_stop": [
+    [
+      "amor",
+      14325
+    ],
+    [
+      "ah",
+      10484
+    ],
+    [
+      "voy",
+      10328
+    ],
+    [
+      "igual",
+      9242
+    ],
+    [
+      "tengo",
+      6169
+    ],
+    [
+      "bien",
+      6117
+    ],
+    [
+      "ahora",
+      5897
+    ],
+    [
+      "mañana",
+      4504
+    ],
+    [
+      "amo",
+      4212
+    ],
+    [
+      "dale",
+      4158
+    ],
+    [
+      "creo",
+      4055
+    ],
+    [
+      "hoy",
+      3800
+    ],
+    [
+      "dios",
+      3708
+    ],
+    [
+      "ver",
+      3406
+    ],
+    [
+      "hacer",
+      3369
+    ],
+    [
+      "jjj",
+      3259
+    ],
+    [
+      "quiero",
+      3224
+    ],
+    [
+      "va",
+      3152
+    ],
+    [
+      "mal",
+      3138
+    ],
+    [
+      "capaz",
+      3054
+    ],
+    [
+      "dia",
+      3048
+    ],
+    [
+      "despues",
+      3040
+    ],
+    [
+      "recien",
+      3032
+    ],
+    [
+      "vas",
+      2898
+    ],
+    [
+      "casa",
+      2877
+    ],
+    [
+      "tenes",
+      2807
+    ],
+    [
+      "ir",
+      2723
+    ],
+    [
+      "oki",
+      2591
+    ],
+    [
+      "dormir",
+      2537
+    ],
+    [
+      "lindo",
+      2450
+    ]
+  ],
+  "top_palabras_autor": {
+    "Agus": [
+      [
+        "q",
+        29977
+      ],
+      [
+        "me",
+        27479
+      ],
+      [
+        "a",
+        23235
+      ],
+      [
+        "no",
+        19865
+      ],
+      [
+        "te",
+        19580
+      ],
+      [
+        "de",
+        15988
+      ],
+      [
+        "si",
+        14589
+      ],
+      [
+        "la",
+        13496
+      ],
+      [
+        "y",
+        11326
+      ],
+      [
+        "el",
+        9891
+      ],
+      [
+        "en",
+        9179
+      ],
+      [
+        "lo",
+        9157
+      ],
+      [
+        "amor",
+        9026
+      ],
+      [
+        "es",
+        9018
+      ],
+      [
+        "un",
+        8747
+      ]
+    ],
+    "anii 💞": [
+      [
+        "no",
+        25324
+      ],
+      [
+        "q",
+        23660
+      ],
+      [
+        "me",
+        22754
+      ],
+      [
+        "si",
+        17419
+      ],
+      [
+        "a",
+        17204
+      ],
+      [
+        "y",
+        10706
+      ],
+      [
+        "te",
+        10466
+      ],
+      [
+        "la",
+        9975
+      ],
+      [
+        "de",
+        8787
+      ],
+      [
+        "es",
+        8047
+      ],
+      [
+        "que",
+        7729
+      ],
+      [
+        "el",
+        7724
+      ],
+      [
+        "pero",
+        7403
+      ],
+      [
+        "lo",
+        7369
+      ],
+      [
+        "yo",
+        6811
+      ]
+    ]
+  },
+  "top_palabras_autor_sin_stop": {
+    "Agus": [
+      [
+        "amor",
+        9026
+      ],
+      [
+        "voy",
+        6268
+      ],
+      [
+        "ah",
+        5809
+      ],
+      [
+        "igual",
+        4660
+      ],
+      [
+        "bien",
+        3174
+      ],
+      [
+        "ahora",
+        3113
+      ],
+      [
+        "tengo",
+        3045
+      ],
+      [
+        "mañana",
+        2703
+      ],
+      [
+        "dios",
+        2481
+      ],
+      [
+        "jjj",
+        2440
+      ],
+      [
+        "amo",
+        2438
+      ],
+      [
+        "porq",
+        2118
+      ],
+      [
+        "creo",
+        2076
+      ],
+      [
+        "hoy",
+        1977
+      ],
+      [
+        "hacer",
+        1938
+      ],
+      [
+        "ver",
+        1875
+      ],
+      [
+        "dia",
+        1873
+      ],
+      [
+        "va",
+        1791
+      ],
+      [
+        "vas",
+        1787
+      ],
+      [
+        "tenes",
+        1761
+      ]
+    ],
+    "anii 💞": [
+      [
+        "amor",
+        5299
+      ],
+      [
+        "ah",
+        4675
+      ],
+      [
+        "igual",
+        4582
+      ],
+      [
+        "voy",
+        4060
+      ],
+      [
+        "tengo",
+        3124
+      ],
+      [
+        "bien",
+        2943
+      ],
+      [
+        "ahora",
+        2784
+      ],
+      [
+        "dale",
+        2527
+      ],
+      [
+        "creo",
+        1979
+      ],
+      [
+        "oki",
+        1849
+      ],
+      [
+        "mal",
+        1839
+      ],
+      [
+        "hoy",
+        1823
+      ],
+      [
+        "mañana",
+        1801
+      ],
+      [
+        "amo",
+        1774
+      ],
+      [
+        "quiero",
+        1618
+      ],
+      [
+        "ver",
+        1531
+      ],
+      [
+        "hacer",
+        1431
+      ],
+      [
+        "dormir",
+        1413
+      ],
+      [
+        "va",
+        1361
+      ],
+      [
+        "recien",
+        1348
+      ]
+    ]
+  },
+  "top_bigramas": [
+    [
+      "voy dormir",
+      802
+    ],
+    [
+      "voy bañar",
+      436
+    ],
+    [
+      "ah amor",
+      424
+    ],
+    [
+      "tengo sueño",
+      409
+    ],
+    [
+      "tenes ganas",
+      406
+    ],
+    [
+      "voy hacer",
+      395
+    ],
+    [
+      "ay amor",
+      375
+    ],
+    [
+      "tengo ganas",
+      351
+    ],
+    [
+      "quiero ver",
+      341
+    ],
+    [
+      "voy comer",
+      330
+    ],
+    [
+      "dormi bien",
+      306
+    ],
+    [
+      "bien amor",
+      302
+    ],
+    [
+      "e e",
+      293
+    ],
+    [
+      "ah mira",
+      288
+    ],
+    [
+      "voy tener",
+      284
+    ],
+    [
+      "iba decir",
+      268
+    ],
+    [
+      "parece bien",
+      255
+    ],
+    [
+      "ah igual",
+      254
+    ],
+    [
+      "ahora voy",
+      246
+    ],
+    [
+      "voy intentar",
+      244
+    ]
+  ],
+  "top_emojis": [
+    [
+      "🥺",
+      4233
+    ],
+    [
+      "😭",
+      4148
+    ],
+    [
+      "😔",
+      2952
+    ],
+    [
+      "🥰",
+      2711
+    ],
+    [
+      "😞",
+      1213
+    ],
+    [
+      "🤌",
+      502
+    ],
+    [
+      "🏻",
+      463
+    ],
+    [
+      "💧",
+      446
+    ],
+    [
+      "👹",
+      376
+    ],
+    [
+      "💗",
+      374
+    ],
+    [
+      "💀",
+      271
+    ],
+    [
+      "🤨",
+      229
+    ],
+    [
+      "🫦",
+      228
+    ],
+    [
+      "🙏",
+      226
+    ],
+    [
+      "💋",
+      206
+    ],
+    [
+      "🫡",
+      188
+    ],
+    [
+      "☝",
+      185
+    ],
+    [
+      "🧟‍♀",
+      148
+    ],
+    [
+      "❤",
+      138
+    ],
+    [
+      "👍",
+      118
+    ],
+    [
+      "🧟",
+      117
+    ],
+    [
+      "😫",
+      113
+    ],
+    [
+      "😠",
+      105
+    ],
+    [
+      "👀",
+      99
+    ],
+    [
+      "😡",
+      83
+    ]
+  ],
+  "emojis_unicos": 120,
+  "top_emojis_autor": {
+    "Agus": [
+      [
+        "😭",
+        1331
+      ],
+      [
+        "🥰",
+        1239
+      ],
+      [
+        "😞",
+        1213
+      ],
+      [
+        "🥺",
+        1003
+      ],
+      [
+        "😔",
+        349
+      ],
+      [
+        "🤌",
+        231
+      ],
+      [
+        "👹",
+        217
+      ],
+      [
+        "🙏",
+        181
+      ],
+      [
+        "❤",
+        136
+      ],
+      [
+        "💀",
+        135
+      ]
+    ],
+    "anii 💞": [
+      [
+        "🥺",
+        3230
+      ],
+      [
+        "😭",
+        2817
+      ],
+      [
+        "😔",
+        2603
+      ],
+      [
+        "🥰",
+        1472
+      ],
+      [
+        "🏻",
+        460
+      ],
+      [
+        "💧",
+        446
+      ],
+      [
+        "💗",
+        374
+      ],
+      [
+        "🤌",
+        271
+      ],
+      [
+        "💋",
+        204
+      ],
+      [
+        "🫦",
+        203
+      ]
+    ]
+  },
+  "risas": {
+    "mensajes_con_risa": 20231,
+    "por_autor": {
+      "Agus": 9808,
+      "anii 💞": 10423
+    },
+    "top_formas": [
+      [
+        "jj",
+        3411
+      ],
+      [
+        "jjj",
+        3409
+      ],
+      [
+        "jjjj",
+        2352
+      ],
+      [
+        "jaj",
+        1723
+      ],
+      [
+        "jsjs",
+        997
+      ],
+      [
+        "jjjjj",
+        931
+      ],
+      [
+        "jaja",
+        750
+      ],
+      [
+        "jsjsjs",
+        549
+      ],
+      [
+        "jajaj",
+        234
+      ],
+      [
+        "jjjjjj",
+        234
+      ],
+      [
+        "jsjsjsjs",
+        232
+      ],
+      [
+        "jajj",
+        207
+      ],
+      [
+        "jjaj",
+        145
+      ],
+      [
+        "jajajaj",
+        134
+      ],
+      [
+        "jajajajajaj",
+        132
+      ]
+    ]
+  },
+  "frases": {
+    "amor": {
+      "total": 14325,
+      "por_autor": {
+        "Agus": 9026,
+        "anii 💞": 5299
+      }
+    },
+    "dale": {
+      "total": 4155,
+      "por_autor": {
+        "Agus": 1628,
+        "anii 💞": 2527
+      }
+    },
+    "te amo (variantes: te amooo, t amo...)": {
+      "total": 3908,
+      "por_autor": {
+        "Agus": 2229,
+        "anii 💞": 1679
+      }
+    },
+    "te amo": {
+      "total": 3827,
+      "por_autor": {
+        "Agus": 2221,
+        "anii 💞": 1606
+      }
+    },
+    "dios": {
+      "total": 3705,
+      "por_autor": {
+        "Agus": 2478,
+        "anii 💞": 1227
+      }
+    },
+    "lindo/a": {
+      "total": 3170,
+      "por_autor": {
+        "Agus": 1727,
+        "anii 💞": 1443
+      }
+    },
+    "ok/oki": {
+      "total": 2646,
+      "por_autor": {
+        "Agus": 774,
+        "anii 💞": 1872
+      }
+    },
+    "perdón": {
+      "total": 2435,
+      "por_autor": {
+        "Agus": 1443,
+        "anii 💞": 992
+      }
+    },
+    "bonita/o": {
+      "total": 1883,
+      "por_autor": {
+        "Agus": 1623,
+        "anii 💞": 260
+      }
+    },
+    "preciosa/o": {
+      "total": 1615,
+      "por_autor": {
+        "Agus": 1268,
+        "anii 💞": 347
+      }
+    },
+    "muak": {
+      "total": 1589,
+      "por_autor": {
+        "Agus": 962,
+        "anii 💞": 627
+      }
+    },
+    "gracias": {
+      "total": 1313,
+      "por_autor": {
+        "Agus": 505,
+        "anii 💞": 808
+      }
+    },
+    "hermosa/o": {
+      "total": 1074,
+      "por_autor": {
+        "Agus": 824,
+        "anii 💞": 250
+      }
+    },
+    "jaja (risa)": {
+      "total": 687,
+      "por_autor": {
+        "Agus": 121,
+        "anii 💞": 566
+      }
+    },
+    "boludo/a": {
+      "total": 589,
+      "por_autor": {
+        "Agus": 292,
+        "anii 💞": 297
+      }
+    },
+    "te quiero": {
+      "total": 459,
+      "por_autor": {
+        "Agus": 336,
+        "anii 💞": 123
+      }
+    },
+    "buen día": {
+      "total": 420,
+      "por_autor": {
+        "Agus": 151,
+        "anii 💞": 269
+      }
+    },
+    "te extraño": {
+      "total": 358,
+      "por_autor": {
+        "Agus": 178,
+        "anii 💞": 180
+      }
+    },
+    "mate": {
+      "total": 241,
+      "por_autor": {
+        "Agus": 168,
+        "anii 💞": 73
+      }
+    },
+    "gato/a": {
+      "total": 240,
+      "por_autor": {
+        "Agus": 82,
+        "anii 💞": 158
+      }
+    },
+    "buenas noches": {
+      "total": 186,
+      "por_autor": {
+        "Agus": 106,
+        "anii 💞": 80
+      }
+    },
+    "gordo/a": {
+      "total": 151,
+      "por_autor": {
+        "Agus": 76,
+        "anii 💞": 75
+      }
+    },
+    "lpm": {
+      "total": 151,
+      "por_autor": {
+        "Agus": 80,
+        "anii 💞": 71
+      }
+    },
+    "hola": {
+      "total": 82,
+      "por_autor": {
+        "Agus": 24,
+        "anii 💞": 58
+      }
+    },
+    "bebé": {
+      "total": 47,
+      "por_autor": {
+        "Agus": 26,
+        "anii 💞": 21
+      }
+    },
+    "michi/s": {
+      "total": 21,
+      "por_autor": {
+        "Agus": 18,
+        "anii 💞": 3
+      }
+    },
+    "love": {
+      "total": 5,
+      "por_autor": {
+        "Agus": 3,
+        "anii 💞": 2
+      }
+    },
+    "tkm": {
+      "total": 1,
+      "por_autor": {
+        "Agus": 0,
+        "anii 💞": 1
+      }
+    },
+    "hello/hi": {
+      "total": 1,
+      "por_autor": {
+        "Agus": 1,
+        "anii 💞": 0
+      }
+    }
+  },
+  "primer_te_amo": {
+    "fecha": "2025-03-30T17:36:00",
+    "autor": "Agus",
+    "texto": "ana te amo"
+  },
+  "te_amo_variantes": {
+    "total": 3908,
+    "por_autor": {
+      "Agus": 2229,
+      "anii 💞": 1679
+    }
+  },
+  "stickers": {
+    "enviados": 22595,
+    "archivos_unicos": 1418,
+    "distintos": 1418,
+    "con_archivo_en_carpeta": 1417,
+    "top": [
+      {
+        "rank": 1,
+        "veces": 1177,
+        "archivo": "STK-20250310-WA0012.webp",
+        "archivos": [
+          "STK-20250310-WA0012.webp"
+        ],
+        "por_autor": {
+          "Agus": 1144,
+          "anii 💞": 33
+        },
+        "hash": "a442356555268161a3fde648877a09b9"
+      },
+      {
+        "rank": 2,
+        "veces": 1029,
+        "archivo": "STK-20250130-WA0003.webp",
+        "archivos": [
+          "STK-20250130-WA0003.webp"
+        ],
+        "por_autor": {
+          "Agus": 891,
+          "anii 💞": 138
+        },
+        "hash": "a2a355ffe97b6138b1cd942a751becd8"
+      },
+      {
+        "rank": 3,
+        "veces": 808,
+        "archivo": "STK-20251121-WA0002.webp",
+        "archivos": [
+          "STK-20251121-WA0002.webp"
+        ],
+        "por_autor": {
+          "Agus": 714,
+          "anii 💞": 94
+        },
+        "hash": "3d22da66c3b8c17e98f7b661bdffe3ae"
+      },
+      {
+        "rank": 4,
+        "veces": 520,
+        "archivo": "STK-20241110-WA0009.webp",
+        "archivos": [
+          "STK-20241110-WA0009.webp"
+        ],
+        "por_autor": {
+          "Agus": 441,
+          "anii 💞": 79
+        },
+        "hash": "b139f7cca68c88fb524c8040238742b5"
+      },
+      {
+        "rank": 5,
+        "veces": 438,
+        "archivo": "STK-20250614-WA0008.webp",
+        "archivos": [
+          "STK-20250614-WA0008.webp"
+        ],
+        "por_autor": {
+          "Agus": 8,
+          "anii 💞": 430
+        },
+        "hash": "25418c4f1f7790c105c370b861cb7bf8"
+      },
+      {
+        "rank": 6,
+        "veces": 434,
+        "archivo": "STK-20250331-WA0006.webp",
+        "archivos": [
+          "STK-20250331-WA0006.webp"
+        ],
+        "por_autor": {
+          "Agus": 434
+        },
+        "hash": "8d4a93ae3bed0db052f378a1c264fefd"
+      },
+      {
+        "rank": 7,
+        "veces": 415,
+        "archivo": "STK-20250809-WA0010.webp",
+        "archivos": [
+          "STK-20250809-WA0010.webp"
+        ],
+        "por_autor": {
+          "Agus": 415
+        },
+        "hash": "41f4931bd038de8cd7cded19439158ac"
+      },
+      {
+        "rank": 8,
+        "veces": 394,
+        "archivo": "STK-20250216-WA0001.webp",
+        "archivos": [
+          "STK-20250216-WA0001.webp"
+        ],
+        "por_autor": {
+          "Agus": 388,
+          "anii 💞": 6
+        },
+        "hash": "bed1b8516c8379cc0fd08cfa9ad33c09"
+      },
+      {
+        "rank": 9,
+        "veces": 388,
+        "archivo": "STK-20250904-WA0008.webp",
+        "archivos": [
+          "STK-20250904-WA0008.webp"
+        ],
+        "por_autor": {
+          "Agus": 359,
+          "anii 💞": 29
+        },
+        "hash": "1c7ba334048641e86b48f913e09e06df"
+      },
+      {
+        "rank": 10,
+        "veces": 381,
+        "archivo": "STK-20250310-WA0017.webp",
+        "archivos": [
+          "STK-20250310-WA0017.webp"
+        ],
+        "por_autor": {
+          "Agus": 364,
+          "anii 💞": 17
+        },
+        "hash": "0f77f24fe2619cda1441d05ed22dec7e"
+      },
+      {
+        "rank": 11,
+        "veces": 353,
+        "archivo": "STK-20241118-WA0015.webp",
+        "archivos": [
+          "STK-20241118-WA0015.webp"
+        ],
+        "por_autor": {
+          "Agus": 339,
+          "anii 💞": 14
+        },
+        "hash": "52c82d30051246fb0309e9aae5751fd9"
+      },
+      {
+        "rank": 12,
+        "veces": 330,
+        "archivo": "STK-20251015-WA0011.webp",
+        "archivos": [
+          "STK-20251015-WA0011.webp"
+        ],
+        "por_autor": {
+          "Agus": 303,
+          "anii 💞": 27
+        },
+        "hash": "7af688865d5e86c41b564010a31dbe0e"
+      },
+      {
+        "rank": 13,
+        "veces": 324,
+        "archivo": "STK-20250909-WA0003.webp",
+        "archivos": [
+          "STK-20250909-WA0003.webp"
+        ],
+        "por_autor": {
+          "Agus": 318,
+          "anii 💞": 6
+        },
+        "hash": "7fbff1927fd67397540770bba7eb73a7"
+      },
+      {
+        "rank": 14,
+        "veces": 321,
+        "archivo": "STK-20251115-WA0000.webp",
+        "archivos": [
+          "STK-20251115-WA0000.webp"
+        ],
+        "por_autor": {
+          "Agus": 278,
+          "anii 💞": 43
+        },
+        "hash": "dd0325d8736f38f3247ac2f1cd40fc24"
+      },
+      {
+        "rank": 15,
+        "veces": 313,
+        "archivo": "STK-20241108-WA0004.webp",
+        "archivos": [
+          "STK-20241108-WA0004.webp"
+        ],
+        "por_autor": {
+          "Agus": 278,
+          "anii 💞": 35
+        },
+        "hash": "51847ead6b2ab4d3ff1fcfb007d6c2f5"
+      }
+    ],
+    "por_autor": {
+      "Agus": 14033,
+      "anii 💞": 8562
+    },
+    "top_por_autor": {
+      "Agus": [
+        {
+          "veces": 1144,
+          "archivo": "STK-20250310-WA0012.webp",
+          "archivos": [
+            "STK-20250310-WA0012.webp"
+          ],
+          "hash": "a442356555268161a3fde648877a09b9"
+        },
+        {
+          "veces": 891,
+          "archivo": "STK-20250130-WA0003.webp",
+          "archivos": [
+            "STK-20250130-WA0003.webp"
+          ],
+          "hash": "a2a355ffe97b6138b1cd942a751becd8"
+        },
+        {
+          "veces": 714,
+          "archivo": "STK-20251121-WA0002.webp",
+          "archivos": [
+            "STK-20251121-WA0002.webp"
+          ],
+          "hash": "3d22da66c3b8c17e98f7b661bdffe3ae"
+        },
+        {
+          "veces": 441,
+          "archivo": "STK-20241110-WA0009.webp",
+          "archivos": [
+            "STK-20241110-WA0009.webp"
+          ],
+          "hash": "b139f7cca68c88fb524c8040238742b5"
+        },
+        {
+          "veces": 434,
+          "archivo": "STK-20250331-WA0006.webp",
+          "archivos": [
+            "STK-20250331-WA0006.webp"
+          ],
+          "hash": "8d4a93ae3bed0db052f378a1c264fefd"
+        }
+      ],
+      "anii 💞": [
+        {
+          "veces": 430,
+          "archivo": "STK-20250614-WA0008.webp",
+          "archivos": [
+            "STK-20250614-WA0008.webp"
+          ],
+          "hash": "25418c4f1f7790c105c370b861cb7bf8"
+        },
+        {
+          "veces": 228,
+          "archivo": "STK-20251019-WA0003.webp",
+          "archivos": [
+            "STK-20251019-WA0003.webp"
+          ],
+          "hash": "136c4c738592847bdf6db15cd92cf261"
+        },
+        {
+          "veces": 162,
+          "archivo": "STK-20250423-WA0002.webp",
+          "archivos": [
+            "STK-20250423-WA0002.webp"
+          ],
+          "hash": "4fb7681eb63c78a97506559fa882475c"
+        },
+        {
+          "veces": 159,
+          "archivo": "STK-20250331-WA0007.webp",
+          "archivos": [
+            "STK-20250331-WA0007.webp"
+          ],
+          "hash": "9cb74ec59571e83c3ceb9d960bc16dc8"
+        },
+        {
+          "veces": 138,
+          "archivo": "STK-20250130-WA0003.webp",
+          "archivos": [
+            "STK-20250130-WA0003.webp"
+          ],
+          "hash": "a2a355ffe97b6138b1cd942a751becd8"
+        }
+      ]
+    },
+    "exportados_png": [
+      "stickers_top/01_STK-20250310-WA0012.png",
+      "stickers_top/02_STK-20250130-WA0003.png",
+      "stickers_top/03_STK-20251121-WA0002.png",
+      "stickers_top/04_STK-20241110-WA0009.png",
+      "stickers_top/05_STK-20250614-WA0008.png",
+      "stickers_top/06_STK-20250331-WA0006.png"
+    ]
+  },
+  "mensajes_mas_largos": [
+    {
+      "fecha": "2025-10-08T19:57:00",
+      "autor": "Agus",
+      "caracteres": 7643,
+      "texto": "Capítulo 1 Comparación de temperamentos y estilos de vida que afectan su habilidad para armonizar con el otro. Sol de Ana en Libra y Sol de Agustín en Cáncer Existen algunas similitudes entre ustedes y también algunas diferencias significativas en sus temperamentos y necesidades. Los dos son pensati"
+    },
+    {
+      "fecha": "2025-04-09T15:01:00",
+      "autor": "Agus",
+      "caracteres": 1137,
+      "texto": "#include <stdio.h> int suma(int a,int b); int resta(int a,int b); int division(float a,float b); int resta(int a, int b){ int resultado; resultado= a - b; printf(\"El Resultado es: %d \\n\",resultado); return resultado; } int suma(int a, int b){ int resultado; resultado= a + b; printf(\"El Resultado es:"
+    },
+    {
+      "fecha": "2026-01-28T15:31:00",
+      "autor": "Agus",
+      "caracteres": 1102,
+      "texto": "r4p8n6m2q9 – 10 Estrellas de los Deseos, 3 Atrapapeces de Sirena y 10 Fertilizantes (¡Nuevo!) heartopia10m – 10 Estrellas de los Deseos. lifewithline – 10 Estrellas de los Deseos. happy2026 – 10 Cristales de Luna y 8,888 Monedas de Oro. heartopia5m – 10 Estrellas de los Deseos. specialgift0103 – 100"
+    },
+    {
+      "fecha": "2026-11-14T00:08:00",
+      "autor": "Agus",
+      "caracteres": 1100,
+      "texto": "Es 50/50, aunque entiendo por qué parece que no. El sexo no lo decide tu familia, lo decide *un solo espermatozoide* de tu pareja en el momento de la fecundación. *Cómo funciona:* - Vos como mujer siempre aportás un cromosoma *X*. - Él como hombre aporta *X* o *Y*, porque produce los dos tipos de es"
+    },
+    {
+      "fecha": "2025-05-12T23:12:00",
+      "autor": "Agus",
+      "caracteres": 950,
+      "texto": "Converse Logo: El logo de Converse es una estrella dentro de un círculo, acompañada del nombre de la marca. Paleta de colores: Blanco Negro Rojo Azul (a veces) Tipografía (referencial): Tipografía simple, con un toque clásico y americano. La tipografía tiene un diseño de la vieja escuela, muy recono"
+    }
+  ],
+  "mensajes_repetidos": [
+    [
+      "Si",
+      1956
+    ],
+    [
+      "SI",
+      1205
+    ],
+    [
+      "No",
+      1151
+    ],
+    [
+      "Oki",
+      1123
+    ],
+    [
+      "A",
+      1097
+    ],
+    [
+      "ah",
+      996
+    ],
+    [
+      "...",
+      839
+    ],
+    [
+      "si",
+      816
+    ],
+    [
+      "muak",
+      814
+    ],
+    [
+      "dios",
+      723
+    ],
+    [
+      "que",
+      615
+    ],
+    [
+      "te amo",
+      607
+    ],
+    [
+      "amor",
+      603
+    ],
+    [
+      "no",
+      589
+    ],
+    [
+      "si?",
+      567
+    ],
+    [
+      "Si?",
+      563
+    ],
+    [
+      "Chi",
+      539
+    ],
+    [
+      "Ah",
+      531
+    ],
+    [
+      "Te amo",
+      484
+    ],
+    [
+      "....",
+      480
+    ]
+  ],
+  "palabras_sueltas": [
+    [
+      "si",
+      3977
+    ],
+    [
+      "no",
+      1939
+    ],
+    [
+      "ah",
+      1907
+    ],
+    [
+      "oki",
+      1580
+    ],
+    [
+      "amor",
+      1319
+    ],
+    [
+      "dios",
+      1304
+    ],
+    [
+      "a",
+      1219
+    ],
+    [
+      "muak",
+      1213
+    ],
+    [
+      "que",
+      1204
+    ],
+    [
+      "si?",
+      1170
+    ],
+    [
+      "chi",
+      804
+    ],
+    [
+      "jjjj",
+      787
+    ],
+    [
+      "dale",
+      702
+    ],
+    [
+      "terrible",
+      593
+    ],
+    [
+      "jjjjj",
+      514
+    ],
+    [
+      "ei",
+      460
+    ],
+    [
+      "siii",
+      457
+    ],
+    [
+      "ay",
+      422
+    ],
+    [
+      "nono",
+      405
+    ],
+    [
+      "pero",
+      400
+    ]
+  ],
+  "monologo_max": {
+    "anii 💞": {
+      "mensajes": 269,
+      "termina": "2026-09-20T20:43:00"
+    },
+    "Agus": {
+      "mensajes": 158,
+      "termina": "2026-12-06T06:15:00"
+    }
+  },
+  "monologo_texto_max": {
+    "anii 💞": {
+      "mensajes": 65,
+      "termina": "2026-01-19T10:09:00"
+    },
+    "Agus": {
+      "mensajes": 55,
+      "termina": "2026-01-19T06:19:00"
+    }
+  },
+  "totales": {
+    "stickers": 22595,
+    "imagenes": 1746,
+    "videos": 97,
+    "audios": 1421,
+    "documentos": 44,
+    "omitidos": 2334,
+    "eliminados": 176,
+    "editados": 1528,
+    "solo_texto": 373276
+  },
+  "menciones_llamada": 289,
+  "sistema": [
+    [
+      "‎anii 💞 fijó un mensaje.",
+      4
+    ],
+    [
+      "Programaste un mensaje",
+      3
+    ],
+    [
+      "Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas en este chat pueden leerlos, escucharlos o compartirlos. *Más información*",
+      1
+    ],
+    [
+      "‎anii 💞 es un contacto.",
+      1
+    ],
+    [
+      "Bloqueaste a esta persona. Toca para desbloquearla.",
+      1
+    ],
+    [
+      "Meta solo podrá leer los mensajes que mencionen @AI o los que se compartan con el bot. Meta no puede leer ningún otro mensaje de este chat, porque tus mensajes ",
+      1
+    ]
+  ],
+  "destacados": {
+    "top_palabras_global": [
+      [
+        "amor",
+        14325
+      ],
+      [
+        "ah",
+        10484
+      ],
+      [
+        "voy",
+        10328
+      ],
+      [
+        "igual",
+        9242
+      ],
+      [
+        "tengo",
+        6169
+      ]
+    ],
+    "top_emoji": [
+      "🥺",
+      4233
+    ],
+    "mas_stickers": [
+      [
+        "Agus",
+        14033
+      ],
+      [
+        "anii 💞",
+        8562
+      ]
+    ],
+    "mas_audios": [
+      [
+        "anii 💞",
+        1115
+      ],
+      [
+        "Agus",
+        306
+      ]
+    ],
+    "mas_imagenes": [
+      [
+        "Agus",
+        1565
+      ],
+      [
+        "anii 💞",
+        181
+      ]
+    ],
+    "mas_emojis": [
+      [
+        "anii 💞",
+        13938
+      ],
+      [
+        "Agus",
+        7006
+      ]
+    ],
+    "mas_eliminados": [
+      [
+        "Agus",
+        109
+      ],
+      [
+        "anii 💞",
+        67
+      ]
+    ],
+    "mas_editados": [
+      [
+        "Agus",
+        1241
+      ],
+      [
+        "anii 💞",
+        287
+      ]
+    ]
+  },
+  "top_palabras_global": [
+    [
+      "amor",
+      14325
+    ],
+    [
+      "ah",
+      10484
+    ],
+    [
+      "voy",
+      10328
+    ],
+    [
+      "igual",
+      9242
+    ],
+    [
+      "tengo",
+      6169
+    ]
+  ]
+}
