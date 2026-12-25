@@ -106,7 +106,7 @@
 
 ## Rachas más largas
 
-- 786 días: 2024-10-21 → 2026-12-15
+- 800 días: 2024-10-21 → 2026-12-15
 
 ## Palabras (top 30 global con y sin muletillas)
 

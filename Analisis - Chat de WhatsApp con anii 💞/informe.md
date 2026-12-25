@@ -2,8 +2,8 @@
 
 - **Archivo:** `Chat de WhatsApp con anii 💞.txt`
 - **Mensajes analizados:** **401.689**
-- **Período:** 21/10/2024 22:46 → Actual (786 días)
-- **Días con actividad:** 786 de 786
+- **Período:** 21/10/2024 22:46 → Actual (800 días)
+- **Días con actividad:** 800 de 800
 - **Mensajes por día activo (promedio):** 511
 
 ## 1. Mensajes por persona
@@ -139,7 +139,7 @@
 **Hora pico de cada uno:** Agus: 23h (21.044), 00h (18.974), 22h (17.951) · anii 💞: 23h (20.902), 00h (18.741), 22h (16.713)
 
 - **Mensajes entre las 22:00 y las 04:59:** 45,6 %
-- **Racha más larga:** 786 días (2024-10-21 → 2026-12-15) · racha final: 786 días
+- **Racha más larga:** 800 días (2024-10-21 → 2026-12-15) · racha final: 800 días
 - **Sesiones** (corte de 60 min): 3.680 · duración promedio: 92,3 min
 - **Sesión más larga:** 13 h 38 min (818 min), 922 mensajes · inicio 14/05/2026 11:13 → fin 2026-05-15 00:51
 - **Silencios más largos:** 30,2 h (2026-09-05 12:17 → 2026-09-06 18:28) · 28,9 h (2026-07-04 17:23 → 2026-07-05 22:20) · 26,6 h (2026-10-23 18:47 → 2026-10-24 21:21)
@@ -170,8 +170,8 @@
 
 ## 9. Datos curiosos
 
-1. Hay mensajes en **786 de 786 días** del período. Es decir: **se escribieron todos y cada uno de los días, sin faltar ni uno**. La racha más larga fue de **786 días seguidos**.
-2. **401.689 mensajes** en 786 días = **511 mensajes por día activo** (uno cada 2 min 49 s si se repartieran en 24 h).
+1. Hay mensajes en **800 de 800 días** del período. Es decir: **se escribieron todos y cada uno de los días, sin faltar ni uno**. La racha más larga fue de **800 días seguidos**.
+2. **401.689 mensajes** en 800 días = **511 mensajes por día activo** (uno cada 2 min 49 s si se repartieran en 24 h).
 3. **Casi la mitad de la relación pasa de noche:** el 45,6 % de los mensajes se mandaron entre las 22:00 y las 04:59. La hora pico es las **23:00** (41.946 mensajes).
 4. **Día récord:** 18/12/2025 con **1.890 mensajes** (913 de Agus) (977 de anii 💞).
 5. **Mes récord:** 2025-10 con 27.388 mensajes.
@@ -212,7 +212,7 @@
 > La hora pico es las 23:00 (41.946 mensajes). El 45,6 % se mandó entre las 22 y las 5.
 
 **7. ¿Cuántos días seguidos hablamos sin faltar ni uno?**
-> 786 días (2024-10-21 → 2026-12-15). En total hay mensajes en 786 de 786 días.
+> 800 días (2024-10-21 → 2026-12-15). En total hay mensajes en 800 de 800 días.
 
 **8. ¿Cuánto duró nuestra charla más larga de corrido y cuál fue el silencio más largo?**
 > La charla más larga duró 13 h 38 min (818 min) desde el 14/05/2026, con 922 mensajes. El silencio más largo fue de 30,2 horas (2026-09-05 → 2026-09-06).

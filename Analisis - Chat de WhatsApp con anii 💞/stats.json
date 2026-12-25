@@ -14,7 +14,7 @@
   "lineas_no_reconocidas": 2,
   "primer_mensaje": "2024-10-21T22:46:00",
   "ultimo_mensaje": "2026-12-15T13:22:00",
-  "dias_calendario": 786,
+  "dias_calendario": 800,
   "primer_mensaje_texto": {
     "fecha": "2024-10-21T22:46:00",
     "autor": "anii 💞",
@@ -75,7 +75,7 @@
     "Agus",
     "anii 💞"
   ],
-  "dias_activos": 786,
+  "dias_activos": 800,
   "prom_mensajes_por_dia_activo": 511.1,
   "top_dias": [
     [
@@ -294,15 +294,15 @@
       ]
     ]
   },
-  "racha_max_dias": 786,
+  "racha_max_dias": 800,
   "racha_max_rango": [
     "2024-10-21",
     "2026-12-15"
   ],
-  "racha_actual": 786,
+  "racha_actual": 800,
   "top_rachas": [
     [
-      786,
+      800,
       "2024-10-21",
       "2026-12-15"
     ]
