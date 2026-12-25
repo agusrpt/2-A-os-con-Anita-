@@ -3,16 +3,14 @@
     // Cambio aquí las preguntas, opciones, respuesta correcta y nota para personalizar la trivia.
     // correctIndex empieza en 0; cada pregunta puede tener la cantidad de opciones que quiera.
     const TRIVIA_QUESTIONS = [
-      { question: "Cuando fue nuestra primera cita?", options: ["19 de octubre de 2024", "21 de octubre de 2024", "14 de octubre de 2024", "17 de octubre de 2024"], correctIndex: 0, note: "el 19 nos juntamos por primera vez amorcito, fuimos a jugar al pool despues q te tire un re chamuyo para jugar plato ( todo planeado )." },
-      { question: "¿Cuál es ese lugar al que siempre nos gusta volver?", options: ["La plaza de nuestro primer paseo", "Nuestra cafetería favorita", "La playa de las vacaciones", "El parque cerca de casa"], correctIndex: 1, note: "Los lugares favoritos se vuelven aún mejores cuando vamos juntos." },
-      { question: "¿Qué comida terminamos eligiendo una y otra vez?", options: ["Pizza para compartir", "Sushi para una noche especial", "Tacos con todo", "Pasta hecha en casa"], correctIndex: 0, note: "Nuestra orden de siempre sabe a plan perfecto." },
-      { question: "¿Qué película o serie sentimos como muy nuestra?", options: ["Una comedia que ya vimos mil veces", "Esa serie de misterio que maratoneamos", "Una película romántica de domingo", "Un documental que nos sorprendió"], correctIndex: 1, note: "Compartir pantalla también es compartir un recuerdo." },
-      { question: "¿Qué salida o viaje recordamos con más cariño?", options: ["La escapada improvisada a la costa", "El paseo por el pueblo de montaña", "Aquel concierto en otra ciudad", "El picnic que casi se lleva el viento"], correctIndex: 0, note: "Cada aventura contigo merece su propio álbum." },
-      { question: "¿Cuál canción o chiste interno siempre nos hace sonreír?", options: ["La canción que sonó en el viaje", "El chiste del café derramado", "La frase que inventamos en una cita", "Ese meme que nunca deja de ser gracioso"], correctIndex: 2, note: "Nuestro idioma secreto es uno de mis favoritos." },
-      { question: "¿Qué costumbre de fin de semana disfrutamos más?", options: ["Desayuno largo sin mirar el reloj", "Paseo y café para llevar", "Elegir una película al azar", "Probar una receta nueva"], correctIndex: 0, note: "Los momentos sencillos también son grandes planes." },
-      { question: "¿Qué regalo se quedó especialmente en el corazón?", options: ["Una carta escrita a mano", "Una planta para cuidar juntos", "Un libro con una dedicatoria", "Una playlist sorpresa"], correctIndex: 0, note: "Lo más bonito siempre es el cariño que viene dentro." },
-      { question: "¿Qué anécdota graciosa seguimos recordando?", options: ["Perdernos buscando el restaurante", "Saludar a alguien pensando que era conocido", "El paraguas que se dio vuelta con el viento", "Cocinar algo y olvidar un ingrediente clave"], correctIndex: 0, note: "Reírnos juntos convierte cualquier despiste en historia." },
-      { question: "¿Qué meta nos gustaría cumplir durante este próximo año?", options: ["Hacer un viaje nuevo juntos", "Aprender algo que nos ilusione", "Crear más noches de cita", "Llenar otro álbum de recuerdos"], correctIndex: 0, note: "La mejor parte del futuro es que lo construimos en equipo." }
+      { question: "¿Cuándo nos vimos por primera vez?", options: ["19 de oct de 2024", "21 de oct de 2024", "19 de oct de 2025", "14 de oct de 2024"], correctIndex: 0, note: "Esta es la pregunta más complicada para vos porque sos malísima para las fechas." },
+      { question: "¿Qué fue lo primero que compartimos?", options: ["Pulseritas", "Llaveros", "Anillos"], correctIndex: 0, note: "Las pulseritas que me regalaste el 14/02/2024, un regalo hermoso que usamos por más de un año." },
+      { question: "¿Cómo se llamó nuestra primera mascota juntos?", options: ["Machi", "Liam", "Loan", "Gojo"], correctIndex: 1, note: "Lo gracioso es que están todos muertos." },
+      { question: "¿Cuál fue la primera peli que fuimos a ver al cine?", options: ["ChainsawMan Reze", "Cómo entrenar a tu dragón", "Obsesión", "Toy Story 5"], correctIndex: 1, note: "Fuimos a ver Cómo entrenar a tu dragón, ¿me aceptás la cita para ir a ver la 2?" },
+      { question: "¿Cuál fue la primera serie/anime que vimos juntos?", options: ["Hikaru", "Boticaria", "Arcane"], correctIndex: 2, note: "La primera serie que vimos fue Arcane, ¿no te parece loco? Con lo que odiamos el LoL, somos re gordos." },
+      { question: "¿Quién mandó el primer mensaje?", options: ["Yo", "Vos"], correctIndex: 1, note: "El primer mensaje lo mandaste vos, mi vida, lo mejor que me pasó en la vida." },
+      { question: "¿Cuál es nuestro sticker más usado?", options: ["Carita amarilla sonriente con corazones", "Chibi blanco de ojos enormes", "Chibi pixelado blanco y negro", "STK-20241110-WA0009.webp"], images: ["./Analisis - Chat de WhatsApp con anii 💞/stickers_top/01_STK-20250310-WA0012.png", "./Analisis - Chat de WhatsApp con anii 💞/stickers_top/02_STK-20250130-WA0003.png", "./Analisis - Chat de WhatsApp con anii 💞/stickers_top/03_STK-20251121-WA0002.png", "./Analisis - Chat de WhatsApp con anii 💞/stickers_top/04_STK-20241110-WA0009.png"], correctIndex: 0, note: "El sticker más usado es por diferencia la bolita amarilla con corazones, re loco, ¿no? Lo usé casi siempre yo encima; habla mucho de lo trolo que soy como persona." },
+      { question: "¿Quién ama más al otro?", options: ["Yo", "Vos"], correctIndex: 0, incorrectNote: "Yo te amo más, mi amor.", correctNote: "Ganaste los premios, preciosa." }
     ];
 
     // Piezas, colores y tamaño de los tableros.
@@ -805,7 +803,19 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "answer";
-        button.textContent = option;
+        if (item.images?.[index]) {
+          const image = document.createElement("img");
+          image.className = "answer-sticker-image";
+          image.src = item.images[index];
+          image.alt = "";
+          image.setAttribute("aria-hidden", "true");
+          const label = document.createElement("span");
+          label.textContent = option;
+          button.classList.add("answer-with-image");
+          button.append(image, label);
+        } else {
+          button.textContent = option;
+        }
         button.addEventListener("click", () => answerQuestion(index));
         answersElement.append(button);
       });
@@ -822,8 +832,9 @@
         if (index === item.correctIndex) button.classList.add("correct");
         else if (index === selectedIndex) button.classList.add("incorrect");
       });
-      const feedback = isCorrect ? "" : `Nuestro recuerdo favorito era: ${item.options[item.correctIndex]}.`;
-      feedbackElement.textContent = [feedback, item.note].filter(Boolean).join(" ");
+      feedbackElement.textContent = isCorrect
+        ? (item.correctNote || item.note)
+        : (item.incorrectNote || item.note);
       document.getElementById("triviaScore").textContent = `Aciertos: ${triviaCorrect}`;
       nextQuestionButton.hidden = false;
     }

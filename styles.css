@@ -245,6 +245,8 @@
     .question { min-height: 48px; margin-bottom: 18px; }
     .answers { display: grid; gap: 8px; }
     .answer { width: 100%; text-align: left; }
+    .answer-with-image { display: flex; align-items: center; gap: 12px; }
+    .answer-sticker-image { width: 64px; height: 64px; flex: 0 0 64px; object-fit: contain; border-radius: 8px; background: var(--surface); }
     .answer.correct { background: var(--correct-bg); }
     .answer.incorrect { background: var(--incorrect-bg); }
     .feedback { min-height: 24px; margin: 14px 0; }
