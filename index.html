@@ -15,15 +15,27 @@
   <!-- Botón para volver al menú principal. -->
   <header class="topbar">
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar estética" aria-pressed="false" title="Activar estética HxH" hidden>Estética: clásica</button>
-    <button class="menu-button" id="homeButton" type="button" aria-label="Volver al menú principal" title="Volver al menú principal">←</button>
+    <button class="menu-button" id="homeButton" type="button" aria-label="Volver al menú principal" title="Volver al menú principal" hidden>←</button>
   </header>
 
   <!-- Fotos de fondo que se pueden abrir mientras caen. -->
-  <div id="photoCascade" class="photo-cascade" role="group" aria-label="Fotos de Anu y Agus; selecciona una para verla"></div>
+  <div id="photoCascade" class="photo-cascade" role="group" aria-label="Fotos de Anu y Agus; selecciona una para verla" hidden></div>
 
   <main>
+    <section id="accessScreen" class="screen home-card" aria-labelledby="accessTitle">
+      <div class="home-content">
+        <h1 id="accessTitle">Anu y Agu 2 Años</h1>
+        <form id="accessForm" class="access-form">
+          <label class="visually-hidden" for="accessPassword">Contraseña</label>
+          <input id="accessPassword" class="access-password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Contraseña" aria-describedby="accessError" required>
+          <button class="button button-primary" type="submit">Entrar</button>
+          <p id="accessError" class="access-error" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- Menú principal y acceso a los modos de juego. -->
-    <section id="homeScreen" class="screen home-card" aria-labelledby="mainTitle">
+    <section id="homeScreen" class="screen home-card" hidden aria-labelledby="mainTitle">
       <div class="home-content">
         <!-- Cambio este texto directamente en el HTML cuando quiero actualizar el título. -->
         <h1 id="mainTitle">Anu y Agu 2 Años </h1>

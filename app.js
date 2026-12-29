@@ -85,9 +85,14 @@
       ]
     };
     // Elementos de la página y estado compartido.
+    const accessScreen = document.getElementById("accessScreen");
+    const accessForm = document.getElementById("accessForm");
+    const accessPassword = document.getElementById("accessPassword");
+    const accessError = document.getElementById("accessError");
     const homeScreen = document.getElementById("homeScreen");
     const tetrisScreen = document.getElementById("tetrisScreen");
     const triviaScreen = document.getElementById("triviaScreen");
+    const homeButton = document.getElementById("homeButton");
     const themeToggle = document.getElementById("themeToggle");
     const gameStatus = document.getElementById("gameStatus");
     const musicTrackSelector = document.getElementById("musicTrack");
@@ -97,7 +102,15 @@
     const photoPreview = document.getElementById("photoPreview");
     const previewPhoto = document.getElementById("previewPhoto");
     const photoCaption = document.getElementById("photoCaption");
-    let activeScreen = "home";
+    const ACCESS_SESSION_KEY = "sesion";
+    const LEGACY_ACCESS_SESSION_KEY = "anuAgusAccessGranted";
+    const hasSavedAccess = sessionStorage.getItem(ACCESS_SESSION_KEY) === "291226"
+      || sessionStorage.getItem(LEGACY_ACCESS_SESSION_KEY) === "291226";
+    if (hasSavedAccess && sessionStorage.getItem(ACCESS_SESSION_KEY) !== "291226") {
+      sessionStorage.setItem(ACCESS_SESSION_KEY, "291226");
+      sessionStorage.removeItem(LEGACY_ACCESS_SESSION_KEY);
+    }
+    let activeScreen = hasSavedAccess ? "home" : "access";
     let audioContext = null;
     let musicRequestId = 0;
     let generatedMusicTimer = null;
@@ -135,9 +148,11 @@
     // Cambia de sección y mantiene la música y las fotos sincronizadas.
     function showScreen(name) {
       activeScreen = name;
+      accessScreen.hidden = name !== "access";
       homeScreen.hidden = name !== "home";
       tetrisScreen.hidden = name !== "tetris";
       triviaScreen.hidden = name !== "trivia";
+      homeButton.hidden = name === "access";
       themeToggle.hidden = name !== "tetris";
       if (name === "tetris" && document.body.dataset.theme !== "retro") setTheme(true);
       else if (name !== "tetris" && document.body.dataset.theme === "retro") setTheme(false);
@@ -151,7 +166,26 @@
       }
     }
 
-    document.getElementById("homeButton").addEventListener("click", () => showScreen("home"));
+    accessForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (accessPassword.value !== "291226") {
+        accessError.textContent = "La contraseña no es correcta.";
+        accessPassword.select();
+        return;
+      }
+      try {
+        sessionStorage.setItem(ACCESS_SESSION_KEY, "291226");
+      } catch (error) {
+        console.error("No pude guardar el acceso para esta sesión.", error);
+        accessError.textContent = "No se pudo guardar el acceso. Volvé a intentarlo.";
+        return;
+      }
+      accessError.textContent = "";
+      accessPassword.value = "";
+      showScreen("home");
+    });
+
+    homeButton.addEventListener("click", () => showScreen("home"));
     document.getElementById("openTetris").addEventListener("click", () => showScreen("tetris"));
     document.getElementById("openTrivia").addEventListener("click", () => {
       resetTrivia();
@@ -871,4 +905,5 @@
 
     drawAll();
     renderQuestion();
-    startPhotoCascade();
+    if (activeScreen === "home") showScreen("home");
+    else stopPhotoCascade();

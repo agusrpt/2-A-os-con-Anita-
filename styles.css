@@ -120,6 +120,7 @@
     main { position: relative; z-index: 1; width: min(1000px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 48px; pointer-events: none; }
     #homeScreen, .home-content { pointer-events: none; }
     .home-content h1, .home-content .home-subtitle, .home-content .mode-card { pointer-events: auto; }
+    #accessScreen, #accessScreen .home-content, #accessScreen .home-content h1, #accessScreen .access-form,
     #tetrisScreen, #triviaScreen { pointer-events: auto; }
     /* Apariencia compartida de los botones. */
     .menu-button, .theme-toggle, .button, .mode-card, .answer {
@@ -141,6 +142,9 @@
     .home-content h1 { margin-bottom: 10px; font-size: clamp(1.8rem, 5vw, 3.2rem); }
     .home-subtitle { margin: 0 0 30px; font-size: clamp(.95rem, 2.4vw, 1.2rem); }
     .home-subtitle span { color: var(--accent-color); }
+    .access-form { display: grid; width: min(280px, 100%); gap: 10px; margin: 24px auto 0; }
+    .access-password { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 0; background: var(--surface); text-align: center; }
+    .access-error { min-height: 1.2em; margin: 0; color: var(--accent-color); }
     .mode-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .mode-card { min-height: 96px; font-size: 1rem; }
     .mode-card strong { font-weight: 600; }
